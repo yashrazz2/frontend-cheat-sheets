@@ -1,0 +1,1054 @@
+{
+  "id": "css3",
+  "moduleNumber": 2,
+  "title": "Module 2: CSS3 Complete Reference",
+  "subtitle": "HTML5 · CSS3 · JavaScript (ES6+)",
+  "author": "Ritu Raj (Yash · @yashrazz.dev)",
+  "pageCount": 6,
+  "cardCount": 45,
+  "pages": [
+    {
+      "pageNumber": 1,
+      "title": "Module 2 · CSS3 Box Model, Selectors, Cascade & Units",
+      "footerTopic": "Module 2 · Page 1: Box Model, Selectors, Cascade & Units",
+      "columns": [
+        [
+          {
+            "title": "Modern Universal Reset",
+            "tag": "Core",
+            "explanation": "Fixes unpredictable widths, removes default margins, and prevents image overflow.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "css",
+                "content": "*, *::before, *::after {\n  box-sizing: border-box;\n}\nhtml { -webkit-text-size-adjust: 100%; }\nbody {\n  margin: 0;\n  line-height: 1.5;\n  font-family: system-ui, sans-serif;\n}\nimg, picture, svg, video {\n  display: block;\n  max-width: 100%;\n}\ninput, button, textarea, select {\n  font: inherit;\n}"
+              }
+            ]
+          },
+          {
+            "title": "Box Model Visual & Sizing",
+            "tag": "Visual",
+            "explanation": "Illustrates how content, padding, border, and margin combine—and why border-box keeps sizing predictable.",
+            "blocks": [
+              {
+                "type": "diagram",
+                "variant": "bm-margin",
+                "html": "<div class=\"bm-margin\">\n<strong>Margin</strong> (outer space; collapses vertically)\n              <div class=\"bm-border\">\n<strong>Border</strong> (visible edge)\n                <div class=\"bm-padding\">\n<strong>Padding</strong> (inner cushion)\n                  <div class=\"bm-content\">Content (width × height)</div>\n</div>\n</div>\n</div>"
+              },
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  [
+                    "content-box",
+                    "Default: width excludes padding & border (causes overflow)."
+                  ],
+                  [
+                    "border-box",
+                    "Standard: width includes content + padding + border."
+                  ],
+                  [
+                    "Shorthand",
+                    "10px 20px (TB LR) · 1px 2px 3px 4px (T R B L)."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Specificity & Cascade",
+            "tag": "Rules",
+            "explanation": "Determines which CSS rule wins when multiple selectors target the same element.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Selector Tier", "Weight"],
+                "rows": [
+                  ["Inline style=\"...\"", "(1, 0, 0, 0) — avoid"],
+                  ["ID #header", "(0, 1, 0, 0) — avoid for styling"],
+                  ["Class .btn , [attr] , :hover", "(0, 0, 1, 0) — standard"],
+                  ["Element div , ::before", "(0, 0, 0, 1)"],
+                  ["* , :where(...)", "(0, 0, 0, 0) — zero weight"]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Selectors & Combinators",
+            "tag": "Match",
+            "explanation": "Targets elements by tag, class, attribute, or relationship (child, sibling, descendant).",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Pattern", "Matches"],
+                "rows": [
+                  ["A B", "Any B nested inside A (descendant)."],
+                  ["A > B", "Direct child B of A only."],
+                  ["A + B", "Immediately next sibling B after A ."],
+                  ["A ~ B", "All following siblings B after A ."],
+                  ["[type=\"email\"]", "Exact attribute match."],
+                  [
+                    "[href^=\"https\"]",
+                    "Starts with \"https\" ( $= ends, *= contains)."
+                  ],
+                  [".card:has(img)", "Parent .card that contains an <img> ."]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Pseudo-Classes (:) & Elements (::)",
+            "tag": "State",
+            "explanation": "Styles dynamic states (:hover, :focus-visible, :has) and virtual sub-parts (::before, ::after).",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  [":hover / :active", "Pointer hover / pressed state."],
+                  [
+                    ":focus-visible",
+                    "Keyboard focus ring only (no mouse click ring)."
+                  ],
+                  [
+                    ":disabled / :checked",
+                    "Disabled control / checked checkbox or radio."
+                  ],
+                  [
+                    ":valid / :invalid",
+                    "Form validation state ( :user-invalid after blur)."
+                  ],
+                  [
+                    ":first-child / :last-child",
+                    "First or last sibling inside parent."
+                  ],
+                  [":nth-child(2n+1)", "Odd rows ( even , odd , 3n )."],
+                  [
+                    ":not(.x) / :is(h1,h2)",
+                    "Negation / grouped selector list."
+                  ],
+                  [
+                    "::before / ::after",
+                    "Virtual child; requires content: \"\" ."
+                  ],
+                  [
+                    "::placeholder / ::selection",
+                    "Input hint text / highlighted text color."
+                  ],
+                  ["::backdrop", "Dimmed overlay behind native <dialog> ."]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Units & CSS Math Functions",
+            "tag": "Scale",
+            "explanation": "Relative units (rem, dvh, ch) and functions (clamp, min, max, calc) for fluid responsive layouts.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Unit / Fn", "Reference & Best Use"],
+                "rows": [
+                  [
+                    "rem",
+                    "Relative to root <html> (default 16px ). Use for fonts & spacing."
+                  ],
+                  [
+                    "em",
+                    "Relative to element's own font-size (buttons, icons)."
+                  ],
+                  [
+                    "dvh / svh",
+                    "Dynamic/Small viewport height (fixes mobile URL bar jump)."
+                  ],
+                  [
+                    "ch",
+                    "Width of 0 char; set max-width: 65ch for readable prose."
+                  ],
+                  ["fr", "Fraction of remaining free space in CSS Grid."],
+                  ["calc()", "Mix units: calc(100% - 2rem) ."],
+                  [
+                    "min() / max()",
+                    "Responsive cap: width: min(92%, 1120px) ."
+                  ],
+                  [
+                    "clamp(a, b, c)",
+                    "Fluid value bounded between min a and max c ."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Colors, Gradients & Typography",
+            "tag": "Style",
+            "explanation": "Quick reference and syntax breakdown for Colors, Gradients & Typography.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "css",
+                "content": "/* Modern Colors & Text Clamp */\n.badge {\n  color: oklch(0.45 0.12 180);\n  border: 1px solid currentColor;\n  background: linear-gradient(135deg, #f0fdfa, #ccfbf1);\n}\n.truncate {\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\nh1 { text-wrap: balance; } /* Even multi-line headings */"
+              },
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  ["line-height", "Use unitless ( 1.5 body, 1.15 headings)."],
+                  [
+                    "font-variant-numeric",
+                    "tabular-nums aligns numbers in tables/timers."
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "title": "Module 2 · Flexbox (1D) & CSS Grid (2D Bento & Dashboards)",
+      "footerTopic": "Module 2 · Page 2: Flexbox (1D) & CSS Grid (2D Bento)",
+      "columns": [
+        [
+          {
+            "title": "Flexbox Container (1D)",
+            "tag": "Parent",
+            "explanation": "Parent flex properties that control direction, wrapping, alignment, and spacing along one axis.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Property", "Values & Axis Effect"],
+                "rows": [
+                  ["display", "flex (block) or inline-flex ."],
+                  [
+                    "flex-direction",
+                    "row (default), column , row-reverse , column-reverse ."
+                  ],
+                  ["flex-wrap", "nowrap (default) or wrap (multi-line)."],
+                  [
+                    "justify-content",
+                    "Main axis: flex-start , center , flex-end , space-between , space-evenly ."
+                  ],
+                  [
+                    "align-items",
+                    "Cross axis: stretch , center , flex-start , baseline ."
+                  ],
+                  [
+                    "gap",
+                    "Spacing between items ( 1rem ); replaces margin hacks."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Flexbox Item Properties",
+            "tag": "Child",
+            "explanation": "Child flex properties that control growth, shrinking, base size, and individual alignment.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  [
+                    "flex: 1",
+                    "Shorthand 1 1 0% — shares available space equally."
+                  ],
+                  [
+                    "flex: 0 0 auto",
+                    "Keeps natural width; never grows or shrinks (shelves)."
+                  ],
+                  ["align-self", "Overrides parent align-items for one child."],
+                  [
+                    "order",
+                    "Visual order ( -1 , 1 ); keep DOM logical for a11y!"
+                  ],
+                  [
+                    "min-width: 0",
+                    "Critical fix: allows text truncation inside flex items."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Flexbox Production Patterns",
+            "tag": "Code",
+            "explanation": "Quick reference and syntax breakdown for Flexbox Production Patterns.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "css",
+                "content": "/* 1. Sticky Navbar */\n.navbar {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 1rem;\n}\n\n/* 2. Horizontal Scroll Shelf */\n.shelf {\n  display: flex;\n  gap: 0.75rem;\n  overflow-x: auto;\n  scroll-snap-type: x mandatory;\n}\n.shelf > * {\n  flex: 0 0 220px;\n  scroll-snap-align: start;\n}"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "CSS Grid Container (2D)",
+            "tag": "Parent",
+            "explanation": "Parent grid properties for building two-dimensional rows, columns, and named layout areas.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Property", "Values & Purpose"],
+                "rows": [
+                  ["display: grid", "Activates 2D row + column layout."],
+                  [
+                    "grid-template-columns",
+                    "Defines column tracks ( 240px 1fr 1fr )."
+                  ],
+                  [
+                    "grid-template-rows",
+                    "Defines row tracks ( auto 1fr auto )."
+                  ],
+                  [
+                    "repeat(n, size)",
+                    "Repeats tracks ( repeat(3, minmax(0, 1fr)) )."
+                  ],
+                  [
+                    "auto-fit vs auto-fill",
+                    "auto-fit collapses empty tracks to stretch cards; auto-fill preserves empty slots."
+                  ],
+                  [
+                    "place-items",
+                    "Shorthand align-items justify-items ( center )."
+                  ],
+                  ["gap", "row-gap column-gap (e.g. 1rem 1.5rem )."]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Grid Item Placement",
+            "tag": "Child",
+            "explanation": "Child grid properties for spanning tracks and positioning items precisely.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  ["grid-column", "span 2 or 1 / -1 (full-bleed span)."],
+                  ["grid-row", "1 / 3 or span 2 for tall bento tiles."],
+                  [
+                    "grid-area",
+                    "Assigns item to named template area ( sidebar )."
+                  ],
+                  [
+                    "Overlay Trick",
+                    "Put 2 items on grid-area: 1 / 1 instead of absolute ."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Zero-Breakpoint Auto-Fit Grid",
+            "tag": "Code",
+            "explanation": "Quick reference and syntax breakdown for Zero-Breakpoint Auto-Fit Grid.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "css",
+                "content": "/* Wraps automatically; never overflows 320px phones */\n.card-grid {\n  display: grid;\n  grid-template-columns:\n    repeat(auto-fit, minmax(min(260px, 100%), 1fr));\n  gap: 1.25rem;\n}"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Bento & Dashboard Areas",
+            "tag": "Code",
+            "explanation": "Quick reference and syntax breakdown for Bento & Dashboard Areas.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "css",
+                "content": ".dashboard {\n  display: grid;\n  min-height: 100dvh;\n  grid-template-columns: 240px minmax(0, 1fr);\n  grid-template-rows: auto 1fr auto;\n  grid-template-areas:\n    \"head head\"\n    \"side main\"\n    \"foot foot\";\n  gap: 1rem;\n}\n.dash-head { grid-area: head; }\n.dash-side { grid-area: side; }\n.dash-main { grid-area: main; }\n.dash-foot { grid-area: foot; }\n\n/* Bento Highlight Tile */\n.bento-hero {\n  grid-column: span 2;\n  grid-row: span 2;\n}"
+              }
+            ]
+          },
+          {
+            "title": "Flexbox vs Grid Decision",
+            "tag": "Visual",
+            "explanation": "Quick reference and syntax breakdown for Flexbox vs Grid Decision.",
+            "blocks": [
+              {
+                "type": "diagram",
+                "variant": "axis-box",
+                "html": "<div class=\"axis-box\">\n<strong>Flexbox (1D):</strong> Content dictates size along 1 axis\n              <div class=\"axis-row\">\n<div class=\"axis-item\">Nav</div>\n<div class=\"axis-item\">Search</div>\n<div class=\"axis-item\">Avatar</div>\n</div>\n</div>"
+              },
+              {
+                "type": "table",
+                "headers": ["Use Flexbox When", "Use CSS Grid When"],
+                "rows": [
+                  [
+                    "1D row or column (navbars, button groups, badges).",
+                    "2D rows + columns (bento grids, app shells, galleries)."
+                  ],
+                  [
+                    "Items size from content.",
+                    "Tracks align strictly across rows & columns."
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "title": "Module 2 · Positioning, Custom Properties, Theming & Mobile UX",
+      "footerTopic": "Module 2 · Page 3: Positioning, Theming, Clamp & Mobile UX",
+      "columns": [
+        [
+          {
+            "title": "Positioning & Stacking",
+            "tag": "Layout",
+            "explanation": "Controls static, relative, absolute, fixed, and sticky positioning alongside z-index stacking contexts.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["position", "Anchor & Flow Behavior"],
+                "rows": [
+                  [
+                    "static",
+                    "Default document flow; top/left/z-index ignored."
+                  ],
+                  [
+                    "relative",
+                    "Stays in flow; creates anchor for absolute children."
+                  ],
+                  [
+                    "absolute",
+                    "Removed from flow; anchors to nearest positioned ancestor."
+                  ],
+                  [
+                    "fixed",
+                    "Anchors to viewport (floating action button / toast)."
+                  ],
+                  [
+                    "sticky",
+                    "Scrolls then pins at top: 0 . Fails if ancestor has overflow: hidden (use clip )."
+                  ]
+                ]
+              },
+              {
+                "type": "note",
+                "content": "Stacking Context: z-index only compares elements in the same context. Use isolation: isolate on cards to contain badges cleanly."
+              }
+            ]
+          },
+          {
+            "title": "Display, Overflow & Media Fit",
+            "tag": "Box",
+            "explanation": "Governs box rendering modes, scroll clipping, and how images/videos fill containers cleanly.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  ["display: none", "Removes from layout & screen readers."],
+                  ["visibility: hidden", "Invisible, but keeps layout space."],
+                  [
+                    "overflow: clip",
+                    "Clips overflow without breaking position: sticky ."
+                  ],
+                  [
+                    "aspect-ratio: 16/9",
+                    "Locks media ratio before image loads (zero CLS)."
+                  ],
+                  [
+                    "object-fit: cover",
+                    "Crops image to fill box without stretching."
+                  ],
+                  [
+                    "inset: 0",
+                    "Shorthand for top: 0; right: 0; bottom: 0; left: 0 ."
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Custom Properties & Theme Tokens",
+            "tag": "Theming",
+            "explanation": "Quick reference and syntax breakdown for Custom Properties & Theme Tokens.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "css",
+                "content": ":root {\n  --bg: #ffffff;\n  --surface: #f8fafc;\n  --ink: #0f172a;\n  --accent: #17645f;\n  --radius: 0.5rem;\n}\n\n[data-theme=\"dark\"] {\n  --bg: #0b0f19;\n  --surface: #111827;\n  --ink: #f1f5f9;\n  --accent: #2dd4bf;\n}\n\nbody {\n  background: var(--bg);\n  color: var(--ink);\n}\n\n/* Auto OS Dark Mode Fallback */\n@media (prefers-color-scheme: dark) {\n  :root:not([data-theme=\"light\"]) {\n    --bg: #0b0f19;\n    --ink: #f1f5f9;\n  }\n}"
+              }
+            ]
+          },
+          {
+            "title": "Fluid Typography with clamp()",
+            "tag": "Scale",
+            "explanation": "Quick reference and syntax breakdown for Fluid Typography with clamp().",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "css",
+                "content": "/* clamp(min, preferred_vw_plus_rem, max) */\nh1 { font-size: clamp(1.75rem, 3.5vw + 0.5rem, 3.25rem); }\np  { font-size: clamp(0.95rem, 0.4vw + 0.85rem, 1.1rem); }\n\n/* Centered container with fluid side gutter */\n.container {\n  width: min(100% - 2rem, 1120px);\n  margin-inline: auto;\n}"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Mobile Touch Targets & A11y UX",
+            "tag": "Mobile",
+            "explanation": "Quick reference and syntax breakdown for Mobile Touch Targets & A11y UX.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "css",
+                "content": "/* WCAG 2.2 / Apple HIG 44x44px hit area */\nbutton, a.btn, [role=\"button\"] {\n  min-width: 44px;\n  min-height: 44px;\n  touch-action: manipulation; /* No 300ms tap delay */\n}\n\n/* Prevent iOS Safari auto-zoom on focus */\ninput, select, textarea { font-size: 16px; }\n\n/* Keyboard-only focus ring */\n:focus-visible {\n  outline: 2px solid var(--accent);\n  outline-offset: 2px;\n}\n\n/* Screen-reader only text */\n.sr-only {\n  position: absolute; width: 1px; height: 1px;\n  overflow: hidden; clip-path: inset(50%);\n}"
+              }
+            ]
+          },
+          {
+            "title": "Media & Container Queries",
+            "tag": "RWD",
+            "explanation": "Adapts layouts to viewport widths (@media) or parent container sizes (@container).",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "css",
+                "content": "/* Mobile-first breakpoints */\n@media (min-width: 768px)  { /* Tablet */ }\n@media (min-width: 1024px) { /* Desktop */ }\n@media (hover: hover)      { /* Real mouse only */ }\n\n/* Component adapts to parent width, not screen */\n.card-wrap { container-type: inline-size; }\n@container (min-width: 420px) {\n  .card { display: flex; gap: 1rem; }\n}"
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "pageNumber": 4,
+      "title": "Module 2 · GPU Animations, Effects, Print & Tailwind Map",
+      "footerTopic": "Module 2 · Page 4: GPU Animations, Logical Props, Print & Tailwind",
+      "columns": [
+        [
+          {
+            "title": "GPU-Only Transitions (60fps)",
+            "tag": "Perf",
+            "explanation": "Only transform & opacity run on the GPU compositor with zero layout reflow.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "css",
+                "content": ".btn {\n  transition:\n    transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1),\n    opacity 180ms ease;\n}\n.btn:hover  { transform: translateY(-2px); }\n.btn:active { transform: scale(0.97); }"
+              },
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  [
+                    "Avoid animating",
+                    "width , height , top , left , margin (triggers layout)."
+                  ],
+                  [
+                    "transform fns",
+                    "translate(x,y) , scale(1.05) , rotate(45deg) ."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "@keyframes & Reduced Motion",
+            "tag": "Motion",
+            "explanation": "Defines multi-step animations while respecting users who prefer reduced motion.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "css",
+                "content": "@keyframes fadeUp {\n  from { opacity: 0; transform: translateY(8px); }\n  to   { opacity: 1; transform: translateY(0); }\n}\n.reveal { animation: fadeUp 240ms ease-out both; }\n\n/* Mandatory A11y vestibular safety */\n@media (prefers-reduced-motion: reduce) {\n  *, *::before, *::after {\n    animation-duration: 0.01ms !important;\n    transition-duration: 0.01ms !important;\n  }\n}"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Borders, Shadows & Filters",
+            "tag": "Visual",
+            "explanation": "Applies depth, rounded corners, backdrop blurs, and visual filters cleanly.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  ["border-radius", "8px cards, 50% circles, 9999px pills."],
+                  [
+                    "box-shadow",
+                    "0 4px 12px rgb(0 0 0 / 0.08) (x y blur color)."
+                  ],
+                  [
+                    "backdrop-filter",
+                    "blur(8px) frosted glass over scrolling content."
+                  ],
+                  ["filter", "drop-shadow() follows transparent SVG edges."]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Logical Properties (i18n)",
+            "tag": "Modern",
+            "explanation": "Uses inline/block directions instead of left/right so layouts mirror automatically for RTL languages.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Physical", "Logical (Auto LTR/RTL)"],
+                "rows": [
+                  ["margin-left/right", "margin-inline"],
+                  ["padding-top/bottom", "padding-block"],
+                  ["left: 0 / right: 0", "inset-inline-start / -end"],
+                  ["border-bottom", "border-block-end"]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Scroll & Interaction Polish",
+            "tag": "UX",
+            "explanation": "Smooth scrolling, scroll-snap, overscroll containment, and touch-action improvements.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  ["scroll-behavior", "smooth on html for anchor jumps."],
+                  [
+                    "scroll-margin-top",
+                    "Offsets anchor targets below sticky navbars."
+                  ],
+                  [
+                    "overscroll-behavior",
+                    "contain stops modal scroll from scrolling body."
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Print Styles (@media print)",
+            "tag": "PDF",
+            "explanation": "Formats web pages cleanly for paper or PDF export by hiding chrome and controlling page breaks.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "css",
+                "content": "@page { size: A4 portrait; margin: 10mm; }\n@media print {\n  nav, .no-print { display: none; }\n  .card { break-inside: avoid; }\n  .module { page-break-after: always; }\n  body { print-color-adjust: exact; }\n}"
+              }
+            ]
+          },
+          {
+            "title": "CSS3 → Tailwind Quick Map",
+            "tag": "Stack",
+            "explanation": "Quick reference and syntax breakdown for CSS3 → Tailwind Quick Map.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["CSS3 Pattern", "Tailwind Utility"],
+                "rows": [
+                  ["box-sizing: border-box", "box-border (Preflight default)"],
+                  [
+                    "display: flex; align-items: center",
+                    "flex items-center gap-4"
+                  ],
+                  ["justify-content: space-between", "justify-between"],
+                  ["grid-template-columns: 3 cols", "grid grid-cols-3 gap-4"],
+                  ["min-w/h: 44px touch target", "min-w-11 min-h-11"],
+                  ["clamp() / container", "mx-auto max-w-6xl px-4"],
+                  [
+                    "GPU transform transition",
+                    "transition-transform duration-200"
+                  ],
+                  [
+                    "Dark mode [data-theme]",
+                    "dark:bg-slate-900 dark:text-white"
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "pageNumber": 5,
+      "title": "Module 2 · Complete CSS Property Index: Style, Text, Columns & Motion",
+      "footerTopic": "Module 2 · Page 5: Property Index",
+      "columns": [
+        [
+          {
+            "title": "Background & Colour",
+            "tag": "Style",
+            "explanation": "Quick reference and syntax breakdown for Background & Colour.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  [
+                    "background-attachment",
+                    "scroll|fixed|local scroll behaviour of bg."
+                  ],
+                  [
+                    "background-clip",
+                    "border-box|padding-box|content-box|text"
+                  ],
+                  [
+                    "background-origin",
+                    "Where bg-position starts (padding/border/content box)."
+                  ],
+                  ["background-size", "cover|contain|200px 50%"],
+                  ["opacity", "0–1 ; affects whole element + children."],
+                  [
+                    "color-profile / rendering-intent",
+                    "Colour-management draft; no browser support."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Font & Text (Full)",
+            "tag": "Text",
+            "explanation": "Quick reference and syntax breakdown for Font & Text (Full).",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  ["@font-face", "font-family + src:url() + font-display:swap"],
+                  [
+                    "font-size-adjust",
+                    "Keeps x-height steady across fallback fonts."
+                  ],
+                  [
+                    "font-stretch",
+                    "condensed|expanded|75% (needs width axis)."
+                  ],
+                  ["font-variant", "small-caps|normal"],
+                  ["letter-spacing", "Gap between letters ( 0.05em )."],
+                  ["word-spacing", "Gap between words."],
+                  [
+                    "text-decoration",
+                    "underline wavy red line · style · colour."
+                  ],
+                  ["text-indent", "First-line indent ( 2em )."],
+                  ["text-transform", "uppercase|lowercase|capitalize"],
+                  [
+                    "vertical-align",
+                    "baseline|middle|top|sub|super (inline/table-cell)."
+                  ],
+                  ["text-shadow", "x y blur colour"],
+                  ["text-outline", "Old draft; use -webkit-text-stroke ."],
+                  ["word-break", "break-all|keep-all"],
+                  ["word-wrap", "Alias of overflow-wrap:break-word ."],
+                  ["direction / unicode-bidi", "rtl + bidi-override|embed"]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "More Selectors",
+            "tag": "Match",
+            "explanation": "Quick reference and syntax breakdown for More Selectors.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  ["::first-letter", "Drop-cap styling of the first letter."],
+                  ["::first-line", "Styles first rendered line only."],
+                  [
+                    ":first-of-type",
+                    "Matches first/last sibling of its tag type."
+                  ],
+                  [
+                    ":last-of-type",
+                    "Matches first/last sibling of its tag type."
+                  ],
+                  [":only-of-type", "Only element of its tag among siblings."],
+                  [":only-child", "Sole child of its parent."],
+                  [":nth-last-child(n)", "Counts from the end."],
+                  [":nth-of-type(n)", "2n+1 , odd , even by tag type."],
+                  [":enabled", "Form control not disabled."]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Layout, Box & UI Extras",
+            "tag": "Box",
+            "explanation": "Quick reference and syntax breakdown for Layout, Box & UI Extras.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  [
+                    "float / clear",
+                    "left|right / both : text wrap; clear after."
+                  ],
+                  ["cursor", "pointer|grab|not-allowed|wait|text"],
+                  ["resize", "none|both|horizontal|vertical (needs overflow)."],
+                  ["max-height", "Cap height; pair with overflow-y:auto ."],
+                  ["overflow-y", "visible|hidden|scroll|auto"],
+                  ["appearance", "none strips native widget look."],
+                  ["border-image", "source slice width outset repeat"],
+                  ["box-decoration-break", "slice|clone for fragmented boxes."]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Multi-column",
+            "tag": "Columns",
+            "explanation": "Quick reference and syntax breakdown for Multi-column.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  ["columns", "Shorthand: width count ."],
+                  ["column-count", "Number of columns."],
+                  ["column-width", "Ideal column width."],
+                  ["column-gap", "Space between columns."],
+                  ["column-rule", "1px solid #ccc divider."],
+                  ["column-fill", "balance|auto"],
+                  ["column-span", "all makes a heading span columns."]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Lists & Tables",
+            "tag": "Lists",
+            "explanation": "Quick reference and syntax breakdown for Lists & Tables.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  ["list-style", "type position image shorthand."],
+                  ["list-style-image", "url(dot.svg)"],
+                  ["border-collapse", "collapse|separate"],
+                  ["border-spacing", "Gap between cells (separate mode)."],
+                  ["caption-side", "top|bottom"],
+                  ["empty-cells", "show|hide"],
+                  ["table-layout", "fixed = faster, predictable widths."]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Animation (Full)",
+            "tag": "Motion",
+            "explanation": "Quick reference and syntax breakdown for Animation (Full).",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  ["@keyframes", "name{from{} to{}} or % steps."],
+                  ["animation-name", "Keyframe set to run."],
+                  [
+                    "animation-timing-function",
+                    "ease|linear|steps(4)|cubic-bezier()"
+                  ],
+                  ["animation-delay", "Wait before start."],
+                  ["animation-fill-mode", "none|forwards|backwards|both"],
+                  ["animation-iteration-count", "3|infinite"],
+                  ["animation-direction", "normal|reverse|alternate"],
+                  ["animation-play-state", "running|paused"]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "2D/3D Transform & Transition",
+            "tag": "FX",
+            "explanation": "Quick reference and syntax breakdown for 2D/3D Transform & Transition.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  ["transform-origin", "Pivot point ( center|top left )."],
+                  ["transform-style", "flat|preserve-3d"],
+                  ["perspective", "Depth on parent ( 800px )."],
+                  ["perspective-origin", "Vanishing point."],
+                  ["backface-visibility", "hidden hides flipped back face."],
+                  ["transition-property", "transform, opacity|all"],
+                  ["transition-timing-function", "ease-in-out etc."],
+                  ["transition-delay", "Wait before transition starts."]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Print, Counters & Generated",
+            "tag": "Print",
+            "explanation": "Quick reference and syntax breakdown for Print, Counters & Generated.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  ["orphans / widows", "Min lines left at page bottom / top."],
+                  ["page-break-before", "always|avoid|auto"],
+                  ["page-break-inside", "avoid keeps a card on one page."],
+                  ["counter-reset", "section 0"],
+                  [
+                    "counter-increment",
+                    "section then content:counter(section)"
+                  ],
+                  ["quotes", "\"“\" \"”\" for <q> ."],
+                  ["hyphens", "none|manual|auto (set lang )."],
+                  ["image-orientation", "from-image|flip"],
+                  [
+                    "fit / fit-position",
+                    "Old draft; use object-fit/-position ."
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "pageNumber": 6,
+      "title": "Module 2 · Legacy & Draft CSS3 Modules (Exam Reference)",
+      "footerTopic": "Module 2 · Page 6: Legacy & Draft Index",
+      "columns": [
+        [
+          {
+            "title": "Old Flexible Box → Flexbox",
+            "tag": "Flex",
+            "explanation": "Quick reference and syntax breakdown for Old Flexible Box → Flexbox.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Old (2009)", "Modern"],
+                "rows": [
+                  ["box-orient / box-direction", "flex-direction"],
+                  ["box-pack", "justify-content"],
+                  ["box-align", "align-items"],
+                  ["box-flex", "flex-grow"],
+                  ["box-ordinal-group", "order"],
+                  ["box-lines", "flex-wrap"],
+                  ["box-flex-group", "none (drop)"]
+                ]
+              },
+              {
+                "type": "note",
+                "content": "Old display:box became display:flex ."
+              }
+            ]
+          },
+          {
+            "title": "Linebox Module",
+            "tag": "Draft",
+            "explanation": "alignment-adjust , alignment-baseline , baseline-shift , dominant-baseline , drop-initial-after-adjust , drop-initial-after-align , drop-initial-before-adjust , drop-initial-before-align , drop-initial-size , drop-initial-value , inline-box-align , line-stacking , line-stacking-ruby , line-stacking-shift , line-stacking-strategy , text-height",
+            "blocks": [
+              {
+                "type": "note",
+                "content": "Draft Line Layout module. Use line-height , vertical-align and initial-letter instead."
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Speech (Aural) Properties",
+            "tag": "Draft",
+            "explanation": "mark , mark-after , mark-before , phonemes , rest , rest-after , rest-before , voice-balance , voice-duration , voice-pitch , voice-pitch-range , voice-rate , voice-stress , voice-volume",
+            "blocks": [
+              {
+                "type": "note",
+                "content": "Aural/Speech module (screen readers). Not supported in browsers; use ARIA and semantic HTML."
+              }
+            ]
+          },
+          {
+            "title": "Marquee Properties",
+            "tag": "Draft",
+            "explanation": "marquee-direction , marquee-play-count , marquee-speed , marquee-style",
+            "blocks": [
+              {
+                "type": "note",
+                "content": "Replaces <marquee> on paper only. Use CSS animation + translateX ."
+              }
+            ]
+          },
+          {
+            "title": "Hyperlink Target",
+            "tag": "Draft",
+            "explanation": "target , target-name , target-new , target-position",
+            "blocks": [
+              {
+                "type": "note",
+                "content": "Hyperlink presentation draft. Use target attr in HTML."
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "User-interface",
+            "tag": "UI",
+            "explanation": "icon , nav-index , nav-up , nav-down , nav-left , nav-right , outline-offset , appearance , box-sizing , resize",
+            "blocks": [
+              {
+                "type": "note",
+                "content": "Only box-sizing , outline-offset , appearance , resize work. Directional focus: tabindex or JS."
+              }
+            ]
+          },
+          {
+            "title": "Paged Media & Content",
+            "tag": "Page",
+            "explanation": "bookmark-label , bookmark-level , bookmark-target , float-offset , hyphenate-after , hyphenate-before , hyphenate-character , hyphenate-lines , hyphenate-resource , hyphens , image-resolution , marks , string-set , crop , move-to , page-policy , fit , fit-position , image-orientation , page , size",
+            "blocks": [
+              {
+                "type": "note",
+                "content": "Paged-media draft. In practice only @page{size;margin} , page , hyphens and image-orientation work."
+              }
+            ]
+          },
+          {
+            "title": "Misc. Drafts",
+            "tag": "Draft",
+            "explanation": "rotation , overflow-style , color-profile , rendering-intent , content , counter-increment , counter-reset , quotes",
+            "blocks": [
+              {
+                "type": "note",
+                "content": "rotation / overflow-style are abandoned drafts. Use transform:rotate() , scrollbar-width ."
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

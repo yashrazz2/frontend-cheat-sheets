@@ -1,0 +1,1088 @@
+{
+  "id": "javascript",
+  "moduleNumber": 3,
+  "title": "Module 3: JavaScript (ES6+) Complete Reference",
+  "subtitle": "HTML5 · CSS3 · JavaScript (ES6+)",
+  "author": "Ritu Raj (Yash · @yashrazz.dev)",
+  "pageCount": 7,
+  "cardCount": 44,
+  "pages": [
+    {
+      "pageNumber": 1,
+      "title": "Module 3 · JavaScript (ES6+) Core Syntax, Operators & Data",
+      "footerTopic": "Module 3 · Page 1: Modern Syntax, Destructuring, ?. & ??",
+      "columns": [
+        [
+          {
+            "title": "Variables, Scope & Equality",
+            "tag": "Core",
+            "explanation": "Block scoping (const/let), strict equality (===), and avoiding var hoisting bugs.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Keyword / Op", "Rule & Scope"],
+                "rows": [
+                  [
+                    "const",
+                    "Default choice. Block-scoped; binding cannot be reassigned (objects/arrays remain mutable)."
+                  ],
+                  [
+                    "let",
+                    "Block-scoped; use only when reassignment is required (counters, accumulators)."
+                  ],
+                  [
+                    "var",
+                    "Avoid: function-scoped, hoisted as undefined , leaks out of if/for blocks."
+                  ],
+                  [
+                    "=== / !==",
+                    "Strict equality (no type coercion). Never use == ."
+                  ],
+                  [
+                    "typeof x",
+                    "Returns \"string\" , \"number\" , \"boolean\" , \"object\" ( null is \"object\" !)."
+                  ],
+                  [
+                    "Array.isArray(x)",
+                    "Reliable array check (since typeof [] === \"object\" )."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Falsy Values & Cloning",
+            "tag": "Types",
+            "explanation": "Only 7 values are falsy in JS; everything else ( [] , {} , \"0\" ) is truthy:",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "javascript",
+                "content": "// 7 Falsy Values:\nfalse, 0, -0, 0n, \"\", null, undefined, NaN\n\n// Deep clone nested objects/arrays safely\nconst copy = structuredClone(original);"
+              }
+            ]
+          },
+          {
+            "title": "ES Modules (import / export)",
+            "tag": "ESM",
+            "explanation": "Quick reference and syntax breakdown for ES Modules (import / export).",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "javascript",
+                "content": "// utils.js — Named & Default exports\nexport const API_URL = \"https://api.yashrazz.dev\";\nexport default function formatDate(d) { ... }\n\n// app.js\nimport formatDate, { API_URL } from \"./utils.js\";"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Arrow Functions & Parameters",
+            "tag": "Syntax",
+            "explanation": "Concise function syntax, lexical this binding, default parameters, and rest arguments.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "javascript",
+                "content": "// Implicit return (wrap object literals in parens)\nconst add = (a, b = 0) => a + b;\nconst makeUser = (name) => ({ name, active: true });\n\n// Rest parameters (...args collects into real Array)\nconst sumAll = (...nums) => nums.reduce((t, n) => t + n, 0);"
+              },
+              {
+                "type": "note",
+                "content": "Lexical this : Arrow functions inherit this from their enclosing scope—ideal for callbacks, bad for object methods needing dynamic this ."
+              }
+            ]
+          },
+          {
+            "title": "Destructuring & Spread (...)",
+            "tag": "ES6+",
+            "explanation": "Unpacks arrays/objects cleanly and creates shallow copies or merged structures.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "javascript",
+                "content": "// Object destructuring with rename + default\nconst { name: userName, role = \"guest\" } = user;\n\n// Array destructuring (skip item)\nconst [first, , third] = [\"HTML\", \"CSS\", \"JS\"];\n\n// Immutable updates (React / state pattern)\nconst updatedUser = { ...user, role: \"admin\" };\nconst nextList = [...items, newItem];"
+              }
+            ]
+          },
+          {
+            "title": "Template Literals & Strings",
+            "tag": "Text",
+            "explanation": "Multi-line strings, expression interpolation, and essential string manipulation methods.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "javascript",
+                "content": "const msg = `Hello ${userName}, status: ${role}`;"
+              },
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  [
+                    ".trim() / .includes()",
+                    "Strip whitespace / boolean substring check."
+                  ],
+                  [
+                    ".startsWith() / .slice()",
+                    "Prefix check / extract substring ( s.slice(0, 4) )."
+                  ],
+                  [
+                    ".split(\",\") / .replaceAll()",
+                    "String to array / replace every match."
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Optional Chaining (?.) & Nullish (??)",
+            "tag": "Safety",
+            "explanation": "Quick reference and syntax breakdown for Optional Chaining (?.) & Nullish (??).",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "javascript",
+                "content": "// Safe nested property, array, and method access\nconst city = user?.address?.city ?? \"Patna\";\nconst topItem = list?.[0];\nonSave?.(formData); // Calls only if function exists\n\n// Why ?? beats || for numbers & empty strings:\nconst count = 0 || 10; // 10 (BUG! 0 is falsy)\nconst exact = 0 ?? 10; // 0  (?? only checks null/undefined)"
+              }
+            ]
+          },
+          {
+            "title": "Objects, Set, Map & JSON",
+            "tag": "Data",
+            "explanation": "Quick reference and syntax breakdown for Objects, Set, Map & JSON.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "javascript",
+                "content": "// Object iteration & transform\nconst keys = Object.keys(obj);\nconst entries = Object.entries(obj); // [[k, v], ...]\n\n// Deduplicate array with Set\nconst unique = [...new Set([1, 2, 2, 3])]; // [1, 2, 3]\n\n// Safe JSON parsing\ntry {\n  const data = JSON.parse(rawText);\n} catch {\n  console.error(\"Invalid JSON payload\");\n}"
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "title": "Module 3 · Functional Array Methods, Loops & Utilities",
+      "footerTopic": "Module 3 · Page 2: Functional Arrays, Loops, Errors & Debounce",
+      "columns": [
+        [
+          {
+            "title": "Functional Array Methods",
+            "tag": "Immutable",
+            "explanation": "Immutable array transformations (map, filter, reduce, some, every, find) that avoid mutating state.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Method", "Returns & Use Case"],
+                "rows": [
+                  [
+                    ".map(fn)",
+                    "New array (same length) transforming every item."
+                  ],
+                  [
+                    ".filter(fn)",
+                    "New array keeping items where fn returns true ."
+                  ],
+                  [
+                    ".reduce(fn, init)",
+                    "Single accumulated value (sum, count, grouped object)."
+                  ],
+                  [".find(fn)", "First matching item or undefined ."],
+                  [
+                    ".some(fn) / .every(fn)",
+                    "Boolean: at least one matches / all match."
+                  ],
+                  [
+                    ".flatMap(fn)",
+                    "Maps then flattens 1 level (great for tags/lists)."
+                  ],
+                  [
+                    ".toSorted(fn)",
+                    "Immutable sort (unlike .sort() which mutates!)."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Chained Array Pipeline",
+            "tag": "Code",
+            "explanation": "Quick reference and syntax breakdown for Chained Array Pipeline.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "javascript",
+                "content": "const tasks = [\n  { title: \"Auth\", done: true, hrs: 4 },\n  { title: \"UI\",   done: false, hrs: 6 },\n  { title: \"API\",  done: false, hrs: 5 }\n];\n\n// Filter pending → map titles & sum hours\nconst pendingNames = tasks\n  .filter((t) => !t.done)\n  .map((t) => t.title); // [\"UI\", \"API\"]\n\nconst remainingHrs = tasks\n  .filter((t) => !t.done)\n  .reduce((sum, t) => sum + t.hrs, 0); // 11"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Loops & Iteration Rules",
+            "tag": "Flow",
+            "explanation": "Modern iteration with for...of, Object.entries, and knowing when to break or use array methods.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "javascript",
+                "content": "// 1. for...of (Arrays, Strings, Sets; supports await)\nfor (const item of items) {\n  if (!item.valid) continue;\n  await processItem(item);\n}\n\n// 2. Object.entries (Cleanest object key-value loop)\nfor (const [key, val] of Object.entries(config)) {\n  console.log(key, val);\n}"
+              },
+              {
+                "type": "note",
+                "content": "Gotcha: Never use async/await inside .forEach() —it ignores promises. Use for...of (sequential) or Promise.all(arr.map(...)) (parallel)."
+              }
+            ]
+          },
+          {
+            "title": "Error Handling (try / catch)",
+            "tag": "Safety",
+            "explanation": "Safely catches runtime errors, cleans up resources in finally, and preserves useful error messages.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "javascript",
+                "content": "try {\n  if (!input) throw new Error(\"Input required\");\n  runTask(input);\n} catch (err) {\n  const msg = err instanceof Error ? err.message : \"Unknown error\";\n  showError(msg);\n} finally {\n  setLoading(false); // Always runs\n}"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "debounce() & throttle() Utilities",
+            "tag": "Perf",
+            "explanation": "debounce waits until user stops typing; throttle limits scroll/resize firing rate.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "javascript",
+                "content": "export function debounce(fn, delay = 300) {\n  let timerId;\n  return (...args) => {\n    clearTimeout(timerId);\n    timerId = setTimeout(() => fn(...args), delay);\n  };\n}\n\n// Usage on search input\nconst onSearch = debounce((q) => fetchResults(q), 350);\nsearchInput?.addEventListener(\"input\", (e) => onSearch(e.target.value));"
+              }
+            ]
+          },
+          {
+            "title": "Intl Formatting & RegExp",
+            "tag": "Built-in",
+            "explanation": "Built-in locale-aware date/currency formatting and pattern matching helpers.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "javascript",
+                "content": "// Locale-aware currency & dates (zero dependencies)\nconst inr = new Intl.NumberFormat(\"en-IN\", {\n  style: \"currency\", currency: \"INR\"\n}).format(1499); // \"₹1,499.00\"\n\nconst slugOk = /^[a-z0-9-]+$/.test(\"my-build-1\"); // true"
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "title": "Module 3 · DOM Manipulation, Event Delegation & XSS Security",
+      "footerTopic": "Module 3 · Page 3: DOM, Event Delegation & XSS Security",
+      "columns": [
+        [
+          {
+            "title": "Null-Guarded DOM Selection",
+            "tag": "DOM",
+            "explanation": "Safely queries DOM nodes and exits early if an element is missing to prevent null crashes.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "javascript",
+                "content": "// Always guard selectors—missing nodes return null\nconst form = document.querySelector(\"#signup-form\");\nif (!form) return;\n\n// Convert NodeList to real Array for .map/.filter\nconst cards = [...document.querySelectorAll(\".card\")];\n\n// Optional chaining for single listeners\ndocument.querySelector(\".menu-btn\")?.addEventListener(\"click\", toggle);"
+              }
+            ]
+          },
+          {
+            "title": "Classes, Dataset & Fragments",
+            "tag": "Mutate",
+            "explanation": "Toggles CSS classes, reads data-* attributes, and batches DOM insertions with DocumentFragment.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  [
+                    "el.classList",
+                    ".add(\"a\") , .remove(\"a\") , .toggle(\"open\", bool) , .contains(\"a\") ."
+                  ],
+                  [
+                    "el.dataset.id",
+                    "Reads/sets data-id=\"...\" attribute cleanly."
+                  ],
+                  [
+                    "el.replaceChildren(...)",
+                    "Clears & inserts nodes in one call (replaces innerHTML = \"\" )."
+                  ],
+                  [
+                    "DocumentFragment",
+                    "Batches 50+ new DOM nodes off-screen for 1 single repaint."
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Event Delegation (e.target.closest)",
+            "tag": "Events",
+            "explanation": "Attach one listener to a parent container instead of binding every dynamic card button.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "javascript",
+                "content": "const list = document.querySelector(\"#project-list\");\n\nlist?.addEventListener(\"click\", (e) => {\n  // Handles clicks on SVG/span inside the button too\n  const btn = e.target.closest(\"[data-action]\");\n  if (!btn || !list.contains(btn)) return;\n\n  const { action, id } = btn.dataset;\n  if (action === \"delete\") handleDelete(id);\n  if (action === \"edit\")   handleEdit(id);\n});"
+              },
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  ["e.preventDefault()", "Stops form reload or link jump."],
+                  [
+                    "{ once: true }",
+                    "Auto-removes listener after 1st trigger."
+                  ],
+                  [
+                    "{ passive: true }",
+                    "Tells browser scroll/touch won't cancel (smooth 60fps)."
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "XSS Prevention: textContent vs innerHTML",
+            "tag": "Security",
+            "explanation": "Quick reference and syntax breakdown for XSS Prevention: textContent vs innerHTML.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "javascript",
+                "content": "// DANGEROUS (XSS!): executes <img onerror=\"steal()\">\ncardTitle.innerHTML = userInput;\n\n// SAFE: treats input strictly as literal text\nfunction createCard({ title, tag }) {\n  const li = document.createElement(\"li\");\n  const h3 = document.createElement(\"h3\");\n  h3.textContent = title; // Zero HTML parsing!\n\n  const badge = document.createElement(\"span\");\n  badge.textContent = tag;\n  li.append(h3, badge);\n  return li;\n}"
+              }
+            ]
+          },
+          {
+            "title": "Web Storage & Timers",
+            "tag": "Browser",
+            "explanation": "Reads/writes localStorage safely inside try/catch and manages setTimeout/setInterval cleanup.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "javascript",
+                "content": "// Safe localStorage wrapper\nlocalStorage.setItem(\"theme\", \"dark\");\nconst theme = localStorage.getItem(\"theme\") ?? \"light\";\n\n// Timers\nconst id = setTimeout(() => hideToast(), 3000);\nclearTimeout(id);"
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "pageNumber": 4,
+      "title": "Module 3 · Async JS, fetch(), AbortController & 4-State UI",
+      "footerTopic": "Module 3 · Page 4: Async JS, fetch(), AbortController & 4-State UI",
+      "columns": [
+        [
+          {
+            "title": "Event Loop & Promise Combinators",
+            "tag": "Async",
+            "explanation": "Explains microtasks vs macrotasks and concurrent Promise helpers (all, allSettled, race, any).",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  [
+                    "Execution Order",
+                    "1. Sync Call Stack → 2. Microtasks ( Promise.then , await ) → 3. Macrotasks ( setTimeout )."
+                  ],
+                  [
+                    "Promise.all([...])",
+                    "Runs in parallel; rejects immediately if any fails."
+                  ],
+                  [
+                    "Promise.allSettled()",
+                    "Waits for all; returns { status: \"fulfilled\"|\"rejected\" } ."
+                  ],
+                  [
+                    "Promise.race([...])",
+                    "Settles with whichever promise finishes first."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "fetch() POST & Error Checking",
+            "tag": "API",
+            "explanation": "Quick reference and syntax breakdown for fetch() POST & Error Checking.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "javascript",
+                "content": "const res = await fetch(\"/api/items\", {\n  method: \"POST\",\n  headers: { \"Content-Type\": \"application/json\" },\n  body: JSON.stringify(payload)\n});\n// fetch() does NOT reject on 404 or 500!\nif (!res.ok) throw new Error(`HTTP ${res.status}`);\nconst data = await res.json();"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "fetch() + AbortController Timeout",
+            "tag": "Code",
+            "explanation": "Quick reference and syntax breakdown for fetch() + AbortController Timeout.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "javascript",
+                "content": "export async function fetchJSON(url, ms = 8000) {\n  const ctrl = new AbortController();\n  const timer = setTimeout(() => ctrl.abort(), ms);\n\n  try {\n    const res = await fetch(url, { signal: ctrl.signal });\n    if (!res.ok) throw new Error(`Status ${res.status}`);\n    return await res.json();\n  } catch (err) {\n    if (err.name === \"AbortError\") {\n      throw new Error(\"Request timed out\");\n    }\n    throw err;\n  } finally {\n    clearTimeout(timer);\n  }\n}"
+              }
+            ]
+          },
+          {
+            "title": "4-State UI Pattern",
+            "tag": "UX",
+            "explanation": "Models loading, empty, error, and success as mutually exclusive states so UIs never get stuck.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "javascript",
+                "content": "async function loadProjects(root) {\n  render(root, \"loading\");\n  try {\n    const items = await fetchJSON(\"/api/projects\");\n    if (!items?.length) return render(root, \"empty\");\n    render(root, \"success\", items);\n  } catch (err) {\n    render(root, \"error\", err.message);\n  }\n}"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "FormData & URLSearchParams",
+            "tag": "Forms",
+            "explanation": "Reads form submissions cleanly and syncs search/filter state with the browser URL.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "javascript",
+                "content": "// Extract all named form inputs in 1 line\nform.addEventListener(\"submit\", (e) => {\n  e.preventDefault();\n  const data = Object.fromEntries(new FormData(form));\n});\n\n// Safe query string encoding\nconst qs = new URLSearchParams({ q: \"react hooks\", page: \"1\" });\nconst url = `/api/search?${qs.toString()}`;"
+              }
+            ]
+          },
+          {
+            "title": "ES6+ → TypeScript & React Bridge",
+            "tag": "Stack",
+            "explanation": "Quick reference and syntax breakdown for ES6+ → TypeScript & React Bridge.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  [
+                    "Async Return Type",
+                    "async function get(): Promise<Item[]>"
+                  ],
+                  [
+                    "React Cleanup",
+                    "Return () => ctrl.abort() inside useEffect to cancel stale fetches."
+                  ],
+                  [
+                    "List Rendering",
+                    "{items.map(i => <Card key={i.id} {...i} />)}"
+                  ],
+                  [
+                    "Immutable State",
+                    "setItems(prev => prev.filter(x => x.id !== id))"
+                  ],
+                  [
+                    "Nullish Props",
+                    "title ?? \"Untitled\" avoids hiding 0 counts."
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "pageNumber": 5,
+      "title": "Module 3 · Built-in Objects: Array, String, Number, Math, Date & RegExp",
+      "footerTopic": "Module 3 · Page 5: Objects Index",
+      "columns": [
+        [
+          {
+            "title": "Array Methods & Properties",
+            "tag": "Array",
+            "explanation": "Quick reference and syntax breakdown for Array Methods & Properties.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  ["length", "Number of items (writable)."],
+                  ["concat(a,b)", "Returns merged copy; originals unchanged."],
+                  ["indexOf(x) / lastIndexOf(x)", "First / last index, or -1."],
+                  ["join(sep)", "Array to string: [1,2].join('-') = 1-2 ."],
+                  ["push(x) / pop()", "Add / remove at END (mutates)."],
+                  ["unshift(x) / shift()", "Add / remove at START (mutates)."],
+                  ["reverse()", "Reverses in place."],
+                  [
+                    "splice(i,n,...x)",
+                    "Remove/insert in place; returns removed."
+                  ],
+                  ["slice(a,b)", "Copy of range (end excluded)."],
+                  ["sort(fn)", "In place; default is string order."],
+                  [
+                    "toString() / valueOf()",
+                    "Comma-joined string / primitive value."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Number",
+            "tag": "Number",
+            "explanation": "Quick reference and syntax breakdown for Number.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  [
+                    "toFixed(n)",
+                    "Fixed decimals, returns string: 3.14159.toFixed(2) = '3.14' ."
+                  ],
+                  ["toPrecision(n)", "Total significant digits."],
+                  ["toExponential(n)", "Exponent form 1.2e+3 ."],
+                  [
+                    "MAX_VALUE / MIN_VALUE",
+                    "Largest / smallest positive number."
+                  ],
+                  [
+                    "POSITIVE_INFINITY / NEGATIVE_INFINITY",
+                    "Overflow values (±Infinity)."
+                  ],
+                  ["valueOf() / toString()", "Primitive / string form."]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Global Functions & Properties",
+            "tag": "Global",
+            "explanation": "Quick reference and syntax breakdown for Global Functions & Properties.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  ["parseInt(s,10)", "String to integer; always pass radix."],
+                  ["parseFloat(s)", "String to decimal."],
+                  [
+                    "isNaN(x) / isFinite(x)",
+                    "Coercing checks; prefer Number.isNaN ."
+                  ],
+                  ["NaN / Infinity / undefined", "Global values."],
+                  ["eval(code)", "Runs string as code. Avoid (security)."],
+                  ["encodeURI / decodeURI", "Whole URL; keeps : / ? & ."],
+                  [
+                    "encodeURIComponent / decodeURIComponent",
+                    "One URL part (query values)."
+                  ],
+                  ["escape / unescape", "Deprecated; use encodeURIComponent ."],
+                  ["Number(x) / String(x)", "Type conversion."]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "String Methods & Properties",
+            "tag": "String",
+            "explanation": "HTML Wrapper Methods (Legacy)",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  ["length", "Character count."],
+                  ["charAt(i) / charCodeAt(i)", "Char / UTF-16 code at index."],
+                  ["String.fromCharCode(n)", "Code to char."],
+                  ["indexOf / lastIndexOf", "Position of substring or -1."],
+                  ["match(re) / search(re)", "Matches array / index of match."],
+                  ["replace(a,b)", "First match (use /g or replaceAll )."],
+                  ["split(sep)", "String to array."],
+                  [
+                    "slice(a,b) / substring(a,b)",
+                    "Extract range; slice accepts negatives."
+                  ],
+                  ["substr(a,len)", "Legacy; use slice ."],
+                  ["toLowerCase() / toUpperCase()", "Case change."],
+                  ["concat() / valueOf()", "Join / primitive string."]
+                ]
+              },
+              {
+                "type": "text",
+                "content": "anchor , big , blink , bold , fixed , fontcolor , fontsize , italics , link , small , strike , sub , sup"
+              },
+              {
+                "type": "note",
+                "content": "Legacy HTML wrappers like 'a'.bold() = <b>a</b> . Never use; write real HTML."
+              }
+            ]
+          },
+          {
+            "title": "Math Object",
+            "tag": "Math",
+            "explanation": "Quick reference and syntax breakdown for Math Object.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  ["E, PI, LN2, LN10", "2.718, 3.14159, 0.693, 2.303."],
+                  ["LOG2E, LOG10E", "log2(e), log10(e)."],
+                  ["SQRT2, SQRT1_2", "√2 and √½."],
+                  ["abs / sqrt(x)", "Absolute / square root."],
+                  ["pow(x,y)", "x to the y (or x**y )."],
+                  ["ceil / floor / round", "Round up / down / nearest."],
+                  [
+                    "max(...) / min(...)",
+                    "Largest / smallest; use spread for arrays."
+                  ],
+                  ["random()", "0 up to (not incl.) 1."],
+                  ["sin cos tan", "Radians in."],
+                  [
+                    "asin acos atan atan2(y,x)",
+                    "Inverse trig; atan2 gives full angle."
+                  ],
+                  ["exp(x) / log(x)", "e^x / natural log."]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Date Object",
+            "tag": "Date",
+            "explanation": "Get (local)",
+            "blocks": [
+              {
+                "type": "text",
+                "content": "getDate , getDay , getFullYear , getHours , getMilliseconds , getMinutes , getMonth , getSeconds , getTime , getTimezoneOffset"
+              },
+              {
+                "type": "note",
+                "content": "getDay() is 0 (Sun) to 6; getMonth() is 0 to 11."
+              },
+              {
+                "type": "text",
+                "content": "Set (local)"
+              },
+              {
+                "type": "text",
+                "content": "setDate , setFullYear , setHours , setMilliseconds , setMinutes , setMonth , setSeconds , setTime"
+              },
+              {
+                "type": "text",
+                "content": "UTC get / set"
+              },
+              {
+                "type": "text",
+                "content": "getUTCDate , getUTCDay , getUTCFullYear , getUTCHours , getUTCMilliseconds , getUTCMinutes , getUTCMonth , getUTCSeconds , setUTCDate , setUTCFullYear , setUTCHours , setUTCMilliseconds , setUTCMinutes , setUTCMonth , setUTCSeconds"
+              },
+              {
+                "type": "note",
+                "content": "UTC variants ignore the local timezone."
+              },
+              {
+                "type": "text",
+                "content": "Parse & Format"
+              },
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  [
+                    "Date.parse(s) / Date.UTC()",
+                    "Parse string / build ms timestamp."
+                  ],
+                  ["toDateString()", "Wed Dec 02 2026"],
+                  ["toTimeString()", "Time + zone."],
+                  ["toISOString() / toJSON()", "2026-12-02T...Z"],
+                  ["toUTCString()", "UTC text."],
+                  [
+                    "toLocaleDateString()",
+                    "Local date (pass locale + options)."
+                  ],
+                  ["toLocaleTimeString()", "Local time."],
+                  ["toLocaleString()", "Local date + time."],
+                  ["valueOf()", "ms since 1970."]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "RegExp & Boolean",
+            "tag": "Regex",
+            "explanation": "Quick reference and syntax breakdown for RegExp & Boolean.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  ["exec(str)", "Returns match array (with groups) or null ."],
+                  ["test(str)", "Returns true / false ."],
+                  ["global", "/g flag set?"],
+                  ["ignoreCase", "/i flag set?"],
+                  ["multiline", "/m flag set?"],
+                  ["lastIndex", "Where next g search starts."],
+                  ["source", "Pattern text."],
+                  ["?= / ?!", "Lookahead: followed by / not followed by."],
+                  ["n+ n* n? n{X,Y} n$ ^n", "Quantifiers & anchors."]
+                ]
+              },
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  ["new Boolean(x) / Boolean(x)", "Use Boolean(x) or !!x ."],
+                  ["toString() / valueOf()", "'true' / primitive."]
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "pageNumber": 6,
+      "title": "Module 3 · Browser Objects (BOM), Canvas 2D & DOM Events",
+      "footerTopic": "Module 3 · Page 6: BOM, Canvas, Events",
+      "columns": [
+        [
+          {
+            "title": "Window Properties",
+            "tag": "Browser",
+            "explanation": "closed , defaultStatus , document , frames , history , innerHeight , innerWidth , length , location , name , navigator , opener , outerHeight , outerWidth , pageXOffset , pageYOffset , parent , screen , screenLeft , screenTop , screenX , screenY , self , status , top",
+            "blocks": []
+          },
+          {
+            "title": "Window Methods",
+            "tag": "Browser",
+            "explanation": "Quick reference and syntax breakdown for Window Methods.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  [
+                    "alert / confirm / prompt",
+                    "Dialog: message / OK-Cancel / input."
+                  ],
+                  ["open() / close()", "Open / close a window."],
+                  ["focus() / blur()", "Give / remove focus."],
+                  ["moveBy / moveTo", "Move window."],
+                  ["resizeBy / resizeTo", "Resize window."],
+                  ["scrollBy / scrollTo", "Scroll by / to coordinates."],
+                  ["print()", "Open print dialog."],
+                  ["setTimeout / clearTimeout", "Run once after ms / cancel."],
+                  ["setInterval / clearInterval", "Repeat every ms / cancel."]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Navigator & Screen",
+            "tag": "Browser",
+            "explanation": "Navigator",
+            "blocks": [
+              {
+                "type": "text",
+                "content": "appCodeName , appName , appVersion , cookieEnabled , platform , userAgent , javaEnabled() , registerContentHandler() , registerProtocolHandler()"
+              },
+              {
+                "type": "text",
+                "content": "Screen"
+              },
+              {
+                "type": "text",
+                "content": "availHeight , availWidth , colorDepth , height , pixelDepth , width"
+              }
+            ]
+          },
+          {
+            "title": "History & Location",
+            "tag": "Browser",
+            "explanation": "hash , host , hostname , href , pathname , port , protocol , search",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  ["length", "Entries in session history."],
+                  ["back() / forward()", "Step one page."],
+                  ["go(n)", "Jump n steps ( -1 = back)."]
+                ]
+              },
+              {
+                "type": "note",
+                "content": "Methods: assign(url) loads URL, reload() refreshes, replace(url) loads without adding history."
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Canvas 2D Context",
+            "tag": "Graphics",
+            "explanation": "Quick reference and syntax breakdown for Canvas 2D Context.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  ["beginPath() / closePath()", "Start / close path."],
+                  ["moveTo / lineTo(x,y)", "Move pen / draw line."],
+                  ["rect / fillRect / strokeRect / clearRect", "Rectangles."],
+                  ["arc(x,y,r,s,e) / arcTo", "Circle / curve."],
+                  ["quadraticCurveTo / bezierCurveTo", "Curves."],
+                  ["stroke() / fill() / clip()", "Paint / fill / clip path."],
+                  [
+                    "fillText / strokeText / measureText",
+                    "Text drawing & width."
+                  ],
+                  ["drawImage(img,x,y)", "Draw image."],
+                  ["createLinearGradient / createRadialGradient", "Gradients."],
+                  ["createPattern", "Repeating pattern."],
+                  [
+                    "createImageData / getImageData / putImageData",
+                    "Pixel access."
+                  ],
+                  ["save() / restore()", "Push / pop drawing state."],
+                  ["scale / rotate / translate", "Transforms."],
+                  ["transform / setTransform", "Matrix transform."],
+                  ["isPointInPath / scrollPathIntoView", "Hit-test / scroll."],
+                  ["drawFocusRing / lineDash", "Focus ring / dashed lines."]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Event Model & Objects",
+            "tag": "Events",
+            "explanation": "Event constants",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  ["AT_TARGET", "Phase 2: at the target."],
+                  ["BUBBLING_PHASE", "Phase 3: bubbling up."],
+                  ["CAPTURING_PHASE", "Phase 1: capturing down."]
+                ]
+              },
+              {
+                "type": "text",
+                "content": "Event properties & methods"
+              },
+              {
+                "type": "text",
+                "content": "bubbles , cancelable , currentTarget , eventPhase , target , timeStamp , type"
+              },
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  ["initEvent()", "Set up a created event."],
+                  ["preventDefault()", "Cancel default action."],
+                  ["stopPropagation()", "Stop bubbling/capture."]
+                ]
+              },
+              {
+                "type": "text",
+                "content": "EventTarget"
+              },
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  ["addEventListener(t,fn,opts)", "Attach listener."],
+                  ["removeEventListener(t,fn)", "Detach (same fn reference)."],
+                  ["dispatchEvent(e)", "Fire an event manually."],
+                  ["handleEvent(e)", "Method on listener objects."]
+                ]
+              },
+              {
+                "type": "text",
+                "content": "MouseEvent / KeyboardEvent"
+              },
+              {
+                "type": "text",
+                "content": "altKey , button , clientX , clientY , ctrlKey , keyIdentifier , keyLocation , metaKey , relatedTarget , screenX , screenY , shiftKey"
+              },
+              {
+                "type": "note",
+                "content": "Modern keyboard: e.key , e.code . initMouseEvent() / initKeyboardEvent() are legacy; use new MouseEvent() ."
+              },
+              {
+                "type": "text",
+                "content": "Event names"
+              },
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  [
+                    "Mouse",
+                    "click dblclick mousedown mousemove mouseout mouseover mouseup"
+                  ],
+                  ["Keyboard", "keydown keypress keyup"],
+                  ["Frame", "abort error load resize scroll unload"],
+                  ["Form", "blur change focus reset select submit"]
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "pageNumber": 7,
+      "title": "Module 3 · Core DOM: Node, NodeList, Document, Element & Attr",
+      "footerTopic": "Module 3 · Page 7: Core DOM",
+      "columns": [
+        [
+          {
+            "title": "Node Properties",
+            "tag": "Node",
+            "explanation": "attributes , baseURI , childNodes , firstChild , lastChild , localName , namespaceURI , nextSibling , nodeName , nodeType , nodeValue , ownerDocument , parentNode , prefix , previousSibling , textContent",
+            "blocks": []
+          },
+          {
+            "title": "Node Methods",
+            "tag": "Node",
+            "explanation": "Quick reference and syntax breakdown for Node Methods.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  [
+                    "appendChild / insertBefore",
+                    "Add child / insert before ref."
+                  ],
+                  ["removeChild / replaceChild", "Remove / swap child."],
+                  ["cloneNode(deep)", "Copy node ( true = with children)."],
+                  ["hasChildNodes / hasAttributes", "Boolean checks."],
+                  ["isEqualNode / isSameNode", "Equal content / same object."],
+                  ["compareDocumentPosition", "Bitmask of position."],
+                  ["normalize()", "Merge adjacent text nodes."],
+                  ["isSupported / getFeature", "Feature test (legacy)."],
+                  ["lookupPrefix / lookupNamespaceURI", "Namespace lookup."],
+                  ["isDefaultNamespace", "Is default namespace?"],
+                  ["getUserData / setUserData", "Attach custom data (legacy)."]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Node Types, nodeName & nodeValue",
+            "tag": "Types",
+            "explanation": "Quick reference and syntax breakdown for Node Types, nodeName & nodeValue.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  ["1 Element", "nodeName =tag name, nodeValue =null"],
+                  ["2 Attr", "name, value"],
+                  ["3 Text", "#text , content"],
+                  ["4 CDATASection", "#cdata-section"],
+                  ["5 EntityReference", "reference name"],
+                  ["6 Entity", "entity name"],
+                  ["7 ProcessingInstruction", "target, content"],
+                  ["8 Comment", "#comment , text"],
+                  ["9 Document", "#document , null"],
+                  ["10 DocumentType", "doctype name"],
+                  ["11 DocumentFragment", "#document-fragment"],
+                  ["12 Notation", "notation name"]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "NodeList & NamedNodeMap",
+            "tag": "Lists",
+            "explanation": "Quick reference and syntax breakdown for NodeList & NamedNodeMap.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  ["NodeList.length / item(i)", "Live/static list of nodes."],
+                  ["NamedNodeMap.length", "Attribute collection size."],
+                  ["getNamedItem / setNamedItem", "Read / set by name."],
+                  ["removeNamedItem / item(i)", "Remove / by index."]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Document Properties & Methods",
+            "tag": "Document",
+            "explanation": "Properties",
+            "blocks": [
+              {
+                "type": "text",
+                "content": "doctype , documentElement , documentURI , domConfig , implementation , inputEncoding , xmlEncoding , xmlVersion"
+              },
+              {
+                "type": "text",
+                "content": "Methods"
+              },
+              {
+                "type": "text",
+                "content": "adoptNode , createAttribute , createCDATASection , createComment , createDocumentFragment , createElement , createEntityReference , createProcessingInstruction , createTextNode , getElementById , getElementsByName , getElementsByTagName , querySelector , querySelectorAll , importNode , normalizeDocument"
+              },
+              {
+                "type": "note",
+                "content": "Prefer getElementById , querySelector(All) , createElement . NS variants take a namespace URI first."
+              }
+            ]
+          },
+          {
+            "title": "Element & Attr",
+            "tag": "Element",
+            "explanation": "Element methods (+NS variants)",
+            "blocks": [
+              {
+                "type": "text",
+                "content": "getAttribute , getAttributeNode , hasAttribute , removeAttribute , removeAttributeNode , setAttribute , setAttributeNode , getElementsByTagName"
+              },
+              {
+                "type": "text",
+                "content": "Attr / Element properties"
+              },
+              {
+                "type": "text",
+                "content": "isId , name , ownerElement , schemaTypeInfo , specified , value , tagName"
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "id": "nextjs",
+  "moduleNumber": 7,
+  "title": "Module 7: Next.js (Frontend) Complete Reference",
+  "subtitle": "App Router UI Files, Client vs. Server Components, Navigation, Media & SEO",
+  "author": "Ritu Raj (Yash · @yashrazz.dev)",
+  "pageCount": 3,
+  "cardCount": 15,
+  "pages": [
+    {
+      "pageNumber": 1,
+      "title": "Module 7 · App Router Files, Routing & Component Boundaries",
+      "footerTopic": "App Router & Boundaries",
+      "columns": [
+        [
+          {
+            "title": "App Router UI File Conventions",
+            "tag": "Routing",
+            "explanation": "Folder names define URL segments; reserved filenames define the UI states for that route.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["File", "UI Purpose"],
+                "rows": [
+                  ["layout.tsx", "Shared persistent shell (navbar/footer)"],
+                  ["page.tsx", "Unique route view (makes folder publicly routable)"],
+                  ["loading.tsx", "Automatic Suspense skeleton while route loads"],
+                  ["error.tsx", "Client error boundary UI with reset() retry"],
+                  ["not-found.tsx", "Custom 404 UI triggered by notFound()"]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Dynamic & Grouped Routes",
+            "tag": "Routes",
+            "explanation": "Use brackets for URL parameters and parentheses to organize folders without changing the URL.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Folder", "Matches URL"],
+                "rows": [
+                  ["app/blog/[slug]/page.tsx", "/blog/my-post"],
+                  ["app/docs/[...slug]/page.tsx", "/docs/a/b/c (catch-all)"],
+                  ["app/(marketing)/about/page.tsx", "/about (group omitted from URL)"]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Server vs. Client Components ('use client')",
+            "tag": "Core",
+            "explanation": "Components are Server Components by default; add 'use client' only at interactive leaves.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Need", "Component Type"],
+                "rows": [
+                  ["Static layout, text, SEO metadata", "Server Component (zero client JS)"],
+                  ["useState, useEffect, onClick, onChange", "Client Component ('use client')"],
+                  ["window, localStorage, browser APIs", "Client Component ('use client')"]
+                ]
+              },
+              {
+                "type": "note",
+                "content": "Keep 'use client' pushed down to small interactive buttons/forms so the rest of the page stays fast."
+              }
+            ]
+          },
+          {
+            "title": "error.tsx Client Boundary Pattern",
+            "tag": "Errors",
+            "explanation": "error.tsx must be a Client Component and receives reset() to retry rendering the route.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "typescript",
+                "content": "\"use client\";\nexport default function Error({ reset }: { error: Error; reset: () => void }) {\n  return <button onClick={() => reset()}>Try again</button>;\n}"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Client Navigation with <Link>",
+            "tag": "Nav",
+            "explanation": "Use next/link for instant client-side transitions and automatic prefetching.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "typescript",
+                "content": "import Link from \"next/link\";\n\n<Link href=\"/projects\" prefetch={false}>\n  Projects\n</Link>"
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "title": "Module 7 · Client Navigation Hooks, Images & Fonts",
+      "footerTopic": "Hooks, Images & Fonts",
+      "columns": [
+        [
+          {
+            "title": "next/navigation Client Hooks",
+            "tag": "Hooks",
+            "explanation": "Read the active URL path, query params, or navigate programmatically inside 'use client' components.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "typescript",
+                "content": "\"use client\";\nimport { useRouter, usePathname, useSearchParams } from \"next/navigation\";\n\nconst router = useRouter();\nconst pathname = usePathname();\nconst params = useSearchParams();"
+              },
+              {
+                "type": "note",
+                "content": "Always import from next/navigation in App Router—never from legacy next/router."
+              }
+            ]
+          },
+          {
+            "title": "Active Nav Link Highlighting",
+            "tag": "UI",
+            "explanation": "Combine usePathname() with aria-current='page' for accessible active navigation.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "typescript",
+                "content": "const isActive = pathname === href;\n<Link href={href} aria-current={isActive ? \"page\" : undefined}>...</Link>"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Optimized <Image> (Zero CLS)",
+            "tag": "Media",
+            "explanation": "next/image prevents layout shift, lazy-loads below the fold, and serves WebP/AVIF automatically.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "typescript",
+                "content": "import Image from \"next/image\";\n\n<Image\n  src=\"/hero.webp\"\n  alt=\"App preview\"\n  width={1200}\n  height={675}\n  priority\n/>"
+              },
+              {
+                "type": "note",
+                "content": "Use priority only on above-the-fold hero images; remote URLs must be allowlisted in next.config."
+              }
+            ]
+          },
+          {
+            "title": "Fill Mode for Responsive Cards",
+            "tag": "Layout",
+            "explanation": "Wrap fill images in a relative container with an explicit aspect-ratio.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "typescript",
+                "content": "<div className=\"relative aspect-video overflow-hidden\">\n  <Image src={img} alt={title} fill className=\"object-cover\" sizes=\"(max-width: 768px) 100vw, 33vw\" />\n</div>"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Zero-FOUT Fonts (next/font)",
+            "tag": "Fonts",
+            "explanation": "Self-hosts Google Fonts at build time with zero layout shift or external font-flash.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "typescript",
+                "content": "import { Plus_Jakarta_Sans } from \"next/font/google\";\n\nconst sans = Plus_Jakarta_Sans({ subsets: [\"latin\"], display: \"swap\" });\n\n// Apply on <html>: <html lang=\"en\" className={sans.className}>"
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "title": "Module 7 · SEO Metadata, Streaming & Hydration Safety",
+      "footerTopic": "Metadata, Streaming & Hydration",
+      "columns": [
+        [
+          {
+            "title": "Static & Dynamic Metadata API",
+            "tag": "SEO",
+            "explanation": "Export metadata or generateMetadata() in layout.tsx / page.tsx for title, description, and Open Graph.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "typescript",
+                "content": "import type { Metadata } from \"next\";\n\nexport const metadata: Metadata = {\n  title: { default: \"Site\", template: \"%s | Site\" },\n  description: \"Clear page summary for search results.\",\n};"
+              }
+            ]
+          },
+          {
+            "title": "Dynamic Route Metadata",
+            "tag": "SEO",
+            "explanation": "Set unique titles per dynamic page so tabs and social previews never share identical titles.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "typescript",
+                "content": "export async function generateMetadata({ params }: PageProps): Promise<Metadata> {\n  const { slug } = await params;\n  return { title: slug };\n}"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Streaming UI with <Suspense>",
+            "tag": "Perf",
+            "explanation": "Wrap slow UI sections in Suspense so the page shell renders immediately with a local skeleton.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "typescript",
+                "content": "import { Suspense } from \"react\";\n\n<Suspense fallback={<CardSkeleton />}>\n  <SearchResults />\n</Suspense>"
+              },
+              {
+                "type": "note",
+                "content": "Wrap components that call useSearchParams() in <Suspense> to avoid static build errors."
+              }
+            ]
+          },
+          {
+            "title": "Preventing Hydration Mismatches",
+            "tag": "Safety",
+            "explanation": "Never render Date.now(), Math.random(), or window/localStorage values during initial SSR render.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "typescript",
+                "content": "\"use client\";\nconst [mounted, setMounted] = useState(false);\nuseEffect(() => setMounted(true), []);\nif (!mounted) return null;"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Frontend Security & Env Rules",
+            "tag": "Security",
+            "explanation": "Only NEXT_PUBLIC_* env variables reach the browser—never put private API secrets there.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Rule", "Why"],
+                "rows": [
+                  ["No secrets in NEXT_PUBLIC_", "Bundled into client JS for anyone to read"],
+                  ["Use next/script afterInteractive", "Load third-party scripts without blocking render"],
+                  ["Avoid App + Pages Router mix", "Keep all routes inside app/ consistently"]
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

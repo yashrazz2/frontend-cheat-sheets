@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cheat Sheet Viewer — Ritu Raj (Yash · @yashrazz.dev)</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/logos/html5.svg" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/hub.css" />
+  <link rel="stylesheet" href="./css/sheets.css" />
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark"><span class="icon-slot" data-lottie="code"></span></span>
+        <span>All Modules</span>
+      </a>
+      <div class="toolbar-actions">
+        <label for="module-select" style="position:absolute;width:1px;height:1px;overflow:hidden;">Select module</label>
+        <select id="module-select" class="module-select">
+          <option value="html5">1. HTML5</option>
+          <option value="css3">2. CSS3</option>
+          <option value="tailwind">3. Tailwind CSS</option>
+          <option value="javascript">4. JavaScript (ES6+)</option>
+          <option value="typescript">5. TypeScript</option>
+          <option value="react">6. React</option>
+          <option value="nextjs">7. Next.js (Frontend)</option>
+        </select>
+        <div class="search-wrap" style="margin-bottom:0;flex:0 1 200px;">
+          <input id="module-filter" class="viewer-filter" type="search" placeholder="Filter cards..."
+            aria-label="Filter cards in current module" />
+          <button id="filter-clear" class="search-icon-btn" type="button" aria-label="Clear filter">
+            <span class="icon-slot"></span>
+          </button>
+        </div>
+        <button id="theme-toggle" class="btn btn-icon" type="button" aria-label="Switch to dark mode">
+          <span class="icon-slot"></span>
+        </button>
+        <button id="print-btn" class="btn btn-primary" type="button">Print / Save PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="sheets-root" class="sheets-root">
+    <div class="status-box">Loading cheat sheet...</div>
+  </main>
+
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie_svg.min.js"></script>
+  <script type="module" src="./js/viewer.js"></script>
+</body>
+</html>

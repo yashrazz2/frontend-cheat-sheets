@@ -1,0 +1,291 @@
+{
+  "id": "react",
+  "moduleNumber": 6,
+  "title": "Module 6: React Complete Reference",
+  "subtitle": "Components, Hooks, State Immutability, Effects Cleanup & Controlled Forms",
+  "author": "Ritu Raj (Yash · @yashrazz.dev)",
+  "pageCount": 3,
+  "cardCount": 18,
+  "pages": [
+    {
+      "pageNumber": 1,
+      "title": "Module 6 · Components, JSX, Props & Rendering Lists",
+      "footerTopic": "Components, Props & Lists",
+      "columns": [
+        [
+          {
+            "title": "JSX & Component Rules",
+            "tag": "Core",
+            "explanation": "Components are PascalCase functions returning a single root element or Fragment (<>...</>).",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "javascript",
+                "content": "export function Badge({ label, tone = \"neutral\" }) {\n  return (\n    <span className={`badge badge-${tone}`}>\n      {label}\n    </span>\n  );\n}"
+              },
+              {
+                "type": "note",
+                "content": "Use className instead of class, htmlFor instead of for, and self-close empty tags like <img />."
+              }
+            ]
+          },
+          {
+            "title": "Props & Composition (children)",
+            "tag": "Props",
+            "explanation": "Pass data down via props and compose layouts with children instead of deep prop drilling.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "javascript",
+                "content": "function Card({ title, actions, children }) {\n  return (\n    <section className=\"card\">\n      <header>{title}{actions}</header>\n      <div>{children}</div>\n    </section>\n  );\n}"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Conditional Rendering",
+            "tag": "UI",
+            "explanation": "Guard against rendering the number 0 with Boolean() or ternary expressions.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "javascript",
+                "content": "{/* BAD: renders '0' when items.length === 0 */}\n{items.length && <List items={items} />}\n\n{/* GOOD: renders nothing or empty state */}\n{items.length > 0 ? <List items={items} /> : <EmptyState />}"
+              }
+            ]
+          },
+          {
+            "title": "Rendering Lists & Stable Keys",
+            "tag": "Lists",
+            "explanation": "Use a unique, stable ID as key—never use the array index on lists that filter, sort, or delete.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "javascript",
+                "content": "<ul>\n  {users.map((user) => (\n    <li key={user.id}>{user.name}</li>\n  ))}\n</ul>"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Derived State (No Extra useState)",
+            "tag": "Clean",
+            "explanation": "Compute filtered lists or totals directly during render instead of syncing duplicate state in useEffect.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "javascript",
+                "content": "const [items, setItems] = useState([]);\nconst [query, setQuery] = useState(\"\");\n\n// Computed directly during render\nconst filtered = items.filter((x) => x.name.includes(query));"
+              }
+            ]
+          },
+          {
+            "title": "4-State Async UI Component",
+            "tag": "UX",
+            "explanation": "Handle loading, error, empty, and success explicitly so users never see a blank screen or stuck spinner.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "javascript",
+                "content": "if (status === \"loading\") return <Spinner />;\nif (status === \"error\") return <RetryBanner onRetry={reload} />;\nif (items.length === 0) return <EmptyState />;\nreturn <ItemGrid items={items} />;"
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "title": "Module 6 · Hooks: useState, useEffect, useRef & Performance",
+      "footerTopic": "Hooks & Lifecycle",
+      "columns": [
+        [
+          {
+            "title": "useState & Functional Updates",
+            "tag": "State",
+            "explanation": "Use the updater callback prev => ... whenever new state depends on previous state.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "javascript",
+                "content": "const [count, setCount] = useState(0);\n\n// Safe even with batched updates\nsetCount((prev) => prev + 1);"
+              }
+            ]
+          },
+          {
+            "title": "Immutable Object & Array Updates",
+            "tag": "Rules",
+            "explanation": "Never mutate state in place (arr.push or obj.x = 1)—always return a new copy so React re-renders.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Action", "Immutable Pattern"],
+                "rows": [
+                  ["Add item", "setItems((prev) => [...prev, newItem])"],
+                  ["Remove item", "setItems((prev) => prev.filter((x) => x.id !== id))"],
+                  ["Update item", "setItems((prev) => prev.map((x) => x.id === id ? { ...x, done: true } : x))"],
+                  ["Update object", "setForm((prev) => ({ ...prev, email }))"]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "useEffect with Cleanup & AbortController",
+            "tag": "Effects",
+            "explanation": "Synchronize with external APIs, timers, or listeners—and always clean up on unmount or re-run.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "javascript",
+                "content": "useEffect(() => {\n  const controller = new AbortController();\n  fetch(`/api/items?q=${query}`, { signal: controller.signal })\n    .then((r) => r.json())\n    .then(setData)\n    .catch((err) => { if (err.name !== \"AbortError\") setError(err); });\n  return () => controller.abort();\n}, [query]);"
+              }
+            ]
+          },
+          {
+            "title": "useRef (DOM Access & Mutable Values)",
+            "tag": "Refs",
+            "explanation": "Store DOM element references or timer IDs that persist across renders without triggering re-renders.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "javascript",
+                "content": "const inputRef = useRef(null);\n\nfunction focusInput() {\n  inputRef.current?.focus();\n}"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "useMemo & useCallback",
+            "tag": "Perf",
+            "explanation": "Memoize expensive calculations or callback references passed to memoized child components.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "javascript",
+                "content": "const sorted = useMemo(\n  () => [...items].sort((a, b) => a.price - b.price),\n  [items]\n);\n\nconst handleSelect = useCallback((id) => {\n  setSelectedId(id);\n}, []);"
+              }
+            ]
+          },
+          {
+            "title": "Custom Hooks (useDebounce)",
+            "tag": "Reuse",
+            "explanation": "Extract reusable stateful logic into functions prefixed with 'use' instead of duplicating effects.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "javascript",
+                "content": "function useDebounce(value, delay = 280) {\n  const [debounced, setDebounced] = useState(value);\n  useEffect(() => {\n    const id = setTimeout(() => setDebounced(value), delay);\n    return () => clearTimeout(id);\n  }, [value, delay]);\n  return debounced;\n}"
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "title": "Module 6 · Controlled Forms, Context & Production Hygiene",
+      "footerTopic": "Forms, Context & Hygiene",
+      "columns": [
+        [
+          {
+            "title": "Controlled Form & Double-Submit Lock",
+            "tag": "Forms",
+            "explanation": "Disable the submit button during async requests and always reset loading state in finally.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "javascript",
+                "content": "async function handleSubmit(e) {\n  e.preventDefault();\n  if (submitting) return;\n  setSubmitting(true);\n  try {\n    await saveProfile(form);\n  } finally {\n    setSubmitting(false);\n  }\n}"
+              }
+            ]
+          },
+          {
+            "title": "useReducer for Complex State",
+            "tag": "State",
+            "explanation": "Centralize multi-step form or filter transitions into a predictable pure reducer function.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "javascript",
+                "content": "function reducer(state, action) {\n  switch (action.type) {\n    case \"SET_PAGE\": return { ...state, page: action.page };\n    case \"RESET\": return { query: \"\", page: 1 };\n    default: return state;\n  }\n}"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Context API (Theme / Auth State)",
+            "tag": "Context",
+            "explanation": "Share global UI state like theme or current user without passing props through every level.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "javascript",
+                "content": "const ThemeContext = createContext(\"light\");\n\nexport function useTheme() {\n  return useContext(ThemeContext);\n}"
+              },
+              {
+                "type": "note",
+                "content": "Avoid putting rapidly changing values (like scroll position or keystrokes) in Context—it re-renders all consumers."
+              }
+            ]
+          },
+          {
+            "title": "XSS Safety in React",
+            "tag": "Security",
+            "explanation": "React escapes {} text automatically. Never pass untrusted HTML into dangerouslySetInnerHTML.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Pattern", "Safety"],
+                "rows": [
+                  ["<p>{userBio}</p>", "Safe: auto-escaped text"],
+                  ["dangerouslySetInnerHTML", "Dangerous unless sanitized with DOMPurify"],
+                  ["<a href={url}>", "Validate https:// (block javascript: URLs)"]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Lifting State & Single Source of Truth",
+            "tag": "Arch",
+            "explanation": "Keep shared state in the closest common parent instead of duplicating it in two components.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Anti-Pattern", "Fix"],
+                "rows": [
+                  ["Prop copied into useState", "Use prop directly or derive it"],
+                  ["Two states drifting apart", "Lift state to common parent"],
+                  ["1,000-line component", "Split UI, hooks, and API calls"]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Hook Rules Checklist",
+            "tag": "Rules",
+            "explanation": "React relies on hook call order staying identical on every render.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Rule", "Reason"],
+                "rows": [
+                  ["Top level only", "Never call hooks inside if, loops, or callbacks"],
+                  ["Complete dependency array", "Avoid stale closures inside useEffect"],
+                  ["Cleanup timers & listeners", "Prevent memory leaks after unmount"]
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

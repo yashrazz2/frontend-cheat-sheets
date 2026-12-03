@@ -1,0 +1,349 @@
+{
+  "id": "tailwind",
+  "moduleNumber": 3,
+  "title": "Module 3: Tailwind CSS Complete Reference",
+  "subtitle": "Tailwind CSS v4 · Utility-First Layout, Tokens, States & Responsive Design",
+  "author": "Ritu Raj (Yash · @yashrazz.dev)",
+  "pageCount": 3,
+  "cardCount": 18,
+  "pages": [
+    {
+      "pageNumber": 1,
+      "title": "Module 3 · Tailwind Core Setup, Spacing & Typography",
+      "footerTopic": "Setup, Spacing & Typography",
+      "columns": [
+        [
+          {
+            "title": "Tailwind v4 CSS-First Setup",
+            "tag": "Setup",
+            "explanation": "Tailwind v4 configures theme tokens directly in CSS via @theme instead of tailwind.config.js.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "css",
+                "content": "@import \"tailwindcss\";\n\n@theme {\n  --color-brand: #9a3412;\n  --font-sans: \"Plus Jakarta Sans\", sans-serif;\n}"
+              },
+              {
+                "type": "note",
+                "content": "Custom tokens in @theme automatically generate utilities like bg-brand, text-brand, and font-sans."
+              }
+            ]
+          },
+          {
+            "title": "Spacing Scale (Padding & Margin)",
+            "tag": "Scale",
+            "explanation": "Each unit equals 0.25rem (4px). Use p-4 (16px) or gap-6 (24px) for consistent rhythm.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Class", "Value", "Meaning"],
+                "rows": [
+                  ["p-4 / px-4 / py-2", "16px / 8px", "All / horizontal / vertical padding"],
+                  ["m-auto / mx-auto", "auto", "Center block element horizontally"],
+                  ["space-y-4", "16px", "Vertical gap between direct children"],
+                  ["size-10", "40px × 40px", "Sets both width and height at once"],
+                  ["-mt-2", "-8px", "Negative top margin"]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Typography & Readability",
+            "tag": "Text",
+            "explanation": "Control size, weight, tracking, line height, and numeric alignment without custom CSS.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Utility", "CSS Effect"],
+                "rows": [
+                  ["text-sm / text-base / text-xl", "0.875rem / 1rem / 1.25rem"],
+                  ["font-semibold / font-bold", "font-weight: 600 / 700"],
+                  ["leading-relaxed", "line-height: 1.625"],
+                  ["tracking-tight", "letter-spacing: -0.025em"],
+                  ["tabular-nums", "Equal-width digits for tables/timers"],
+                  ["line-clamp-2", "Truncate text cleanly after 2 lines"]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Width, Height & Viewport Units",
+            "tag": "Sizing",
+            "explanation": "Use dvh for mobile-safe full-height sections and max-w-prose for comfortable reading.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Class", "Value / Use"],
+                "rows": [
+                  ["w-full / w-fit", "100% / fit-content"],
+                  ["max-w-5xl", "64rem (1024px) page container"],
+                  ["max-w-prose", "65ch ideal reading width"],
+                  ["min-h-dvh", "100dvh (avoids mobile URL bar jump)"],
+                  ["aspect-video / aspect-square", "16:9 / 1:1 media ratio"]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Colors, Borders & Opacity",
+            "tag": "Style",
+            "explanation": "Combine semantic color utilities with slash opacity modifiers like bg-stone-900/80.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Class", "Purpose"],
+                "rows": [
+                  ["bg-stone-100 text-stone-900", "Background & foreground text"],
+                  ["border border-stone-300", "1px solid border"],
+                  ["rounded-lg / rounded-full", "8px radius / pill or circle"],
+                  ["ring-2 ring-orange-600/40", "Accessible outer focus ring"],
+                  ["divide-y divide-stone-200", "1px divider between stacked items"]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Arbitrary Values & Escape Hatch",
+            "tag": "Custom",
+            "explanation": "Use square brackets for one-off values instead of polluting global CSS.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "html",
+                "content": "<div class=\"grid-cols-[240px_1fr] bg-[#0c0a09] p-[clamp(1rem,3vw,2rem)]\">\n  <span class=\"text-[13px]\">Exact one-off sizing</span>\n</div>"
+              },
+              {
+                "type": "note",
+                "content": "Replace spaces inside arbitrary brackets with underscores (_), e.g. grid-cols-[1fr_2fr]."
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "title": "Module 3 · Flexbox, CSS Grid & Positioning in Tailwind",
+      "footerTopic": "Layout: Flex, Grid & Position",
+      "columns": [
+        [
+          {
+            "title": "Flexbox Utilities (1D)",
+            "tag": "Flex",
+            "explanation": "Align navbars, toolbars, and button groups along a single horizontal or vertical axis.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Class", "CSS Equivalent"],
+                "rows": [
+                  ["flex flex-col / flex-row", "display: flex; flex-direction"],
+                  ["flex-wrap", "Allow items to wrap onto new lines"],
+                  ["items-center / items-start", "align-items (cross axis)"],
+                  ["justify-between / justify-center", "justify-content (main axis)"],
+                  ["flex-1 min-w-0", "Grow cleanly without text overflow"],
+                  ["shrink-0", "Prevent icon/button from squishing"]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "CSS Grid Utilities (2D)",
+            "tag": "Grid",
+            "explanation": "Build responsive multi-column grids and bento layouts with minimal classes.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Class", "Effect"],
+                "rows": [
+                  ["grid grid-cols-1 md:grid-cols-3", "1 col mobile -> 3 cols tablet+"],
+                  ["grid-cols-[repeat(auto-fit,minmax(260px,1fr))]", "Zero-breakpoint fluid grid"],
+                  ["gap-4 / gap-x-6 gap-y-4", "Uniform or axis-specific gutters"],
+                  ["col-span-2 / row-span-2", "Span across multiple grid tracks"],
+                  ["place-items-center", "Center both horizontally & vertically"]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Positioning & Z-Index",
+            "tag": "Layer",
+            "explanation": "Anchor sticky headers, badges, and overlays using relative/absolute/sticky utilities.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Class", "Behavior"],
+                "rows": [
+                  ["relative", "Anchor parent for absolute children"],
+                  ["absolute inset-0", "Stretch to cover parent edges"],
+                  ["sticky top-0 z-40", "Pin navbar at top while scrolling"],
+                  ["fixed bottom-4 right-4", "Pin floating control to viewport"],
+                  ["inset-x-0", "left: 0; right: 0"]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Overflow, Scroll & Object Fit",
+            "tag": "Media",
+            "explanation": "Prevent horizontal mobile overflow and keep images cropped cleanly inside containers.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Class", "Use Case"],
+                "rows": [
+                  ["overflow-x-auto", "Wrap wide tables on mobile"],
+                  ["overflow-hidden", "Clip rounded card corners"],
+                  ["object-cover object-center", "Crop photo without stretching"],
+                  ["scroll-mt-20", "Offset anchor scroll below sticky header"]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Responsive Navbar Pattern",
+            "tag": "Code",
+            "explanation": "Production sticky header pattern with proper min-width and spacing.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "html",
+                "content": "<header class=\"sticky top-0 z-40 border-b border-stone-200 bg-white\">\n  <div class=\"mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3\">\n    <a href=\"/\" class=\"font-bold tracking-tight\">Brand</a>\n    <nav class=\"flex items-center gap-2\"><!-- links --></nav>\n  </div>\n</header>"
+              }
+            ]
+          },
+          {
+            "title": "Container Queries (@container)",
+            "tag": "Modern",
+            "explanation": "Style components based on their parent container width rather than the full viewport.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "html",
+                "content": "<div class=\"@container\">\n  <article class=\"flex flex-col @md:flex-row gap-4\">\n    <!-- Stacks when sidebar is narrow, row when wide -->\n  </article>\n</div>"
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "title": "Module 3 · Responsive Breakpoints, States, Dark Mode & Print",
+      "footerTopic": "Breakpoints, States & Print",
+      "columns": [
+        [
+          {
+            "title": "Mobile-First Breakpoints",
+            "tag": "RWD",
+            "explanation": "Unprefixed classes target mobile first; prefixes apply at that min-width and above.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Prefix", "Min Width", "Target"],
+                "rows": [
+                  ["(none)", "0px+", "Mobile phones (default base)"],
+                  ["sm:", "640px+", "Large phones / small tablets"],
+                  ["md:", "768px+", "Tablets"],
+                  ["lg:", "1024px+", "Laptops"],
+                  ["xl: / 2xl:", "1280px+ / 1536px+", "Desktops & wide monitors"]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Interactive & Form Variants",
+            "tag": "States",
+            "explanation": "Style hover, keyboard focus, disabled, and parent/sibling states directly in markup.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Variant", "Triggers When"],
+                "rows": [
+                  ["hover: / active:", "Pointer hover / mouse press"],
+                  ["focus-visible:", "Keyboard Tab focus (skip mouse ring)"],
+                  ["disabled:opacity-50", "Disabled form button or input"],
+                  ["group / group-hover:", "Child reacts when parent is hovered"],
+                  ["aria-[current=page]:", "Active navigation link state"]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Dark Mode & Print Utilities",
+            "tag": "Theme",
+            "explanation": "Use class-based dark mode for user toggles and print: utilities for clean PDFs.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "css",
+                "content": "/* In app.css (v4) to toggle via .dark class or [data-theme='dark'] */\n@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));"
+              },
+              {
+                "type": "table",
+                "headers": ["Utility", "Purpose"],
+                "rows": [
+                  ["dark:bg-stone-900 dark:text-stone-100", "Dark mode surface & ink"],
+                  ["print:hidden", "Hide navbars/buttons in PDF print"],
+                  ["break-inside-avoid", "Keep cards intact across PDF pages"]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "GPU Transitions & Motion Safety",
+            "tag": "Perf",
+            "explanation": "Animate only transform and opacity, and disable motion for reduced-motion users.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "html",
+                "content": "<button class=\"transition-transform duration-150 active:scale-95 motion-reduce:transition-none\">\n  Save\n</button>"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Screen-Reader & Accessibility Helpers",
+            "tag": "A11y",
+            "explanation": "Keep icon buttons and inputs accessible without cluttering the visual layout.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Class", "Effect"],
+                "rows": [
+                  ["sr-only", "Visually hidden, readable by screen readers"],
+                  ["not-sr-only", "Reveal sr-only text at a breakpoint"],
+                  ["min-h-11 min-w-11", "Enforce >= 44px mobile touch target"],
+                  ["touch-manipulation", "Eliminate 300ms double-tap delay"]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Common Tailwind Pitfalls to Avoid",
+            "tag": "Gotchas",
+            "explanation": "Dynamic string interpolation breaks Tailwind's static class scanner at build time.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "javascript",
+                "content": "// BAD: scanner cannot detect dynamic class\nconst cls = `bg-${color}-500`;\n\n// GOOD: map complete class strings\nconst TONES = {\n  error: \"bg-red-50 text-red-800 border-red-200\",\n  ok: \"bg-emerald-50 text-emerald-800 border-emerald-200\",\n};"
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

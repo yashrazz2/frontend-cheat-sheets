@@ -1,0 +1,294 @@
+{
+  "id": "typescript",
+  "moduleNumber": 5,
+  "title": "Module 5: TypeScript Complete Reference",
+  "subtitle": "Strict Types, Narrowing, Generics, Utility Types & React Props",
+  "author": "Ritu Raj (Yash · @yashrazz.dev)",
+  "pageCount": 3,
+  "cardCount": 18,
+  "pages": [
+    {
+      "pageNumber": 1,
+      "title": "Module 5 · TypeScript Core Types, Interfaces & Narrowing",
+      "footerTopic": "Core Types & Narrowing",
+      "columns": [
+        [
+          {
+            "title": "Primitives, Arrays & Tuples",
+            "tag": "Core",
+            "explanation": "Annotate function boundaries and state while letting obvious local variables infer automatically.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "typescript",
+                "content": "const count: number = 42;\nconst tags: string[] = [\"html\", \"css\"];\nconst pair: readonly [string, number] = [\"px\", 16];\n\n// Prefer unknown over any for untrusted data\nfunction parse(raw: unknown): string {\n  return typeof raw === \"string\" ? raw : \"\";\n}"
+              }
+            ]
+          },
+          {
+            "title": "interface vs. type",
+            "tag": "Shapes",
+            "explanation": "Use interface for extendable object contracts and type for unions, tuples, and intersections.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "typescript",
+                "content": "interface User {\n  readonly id: string;\n  name: string;\n  bio?: string;\n}\n\ntype Status = \"loading\" | \"empty\" | \"error\" | \"ready\";\ntype AdminUser = User & { role: \"admin\" };"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Type Narrowing & Guards",
+            "tag": "Safety",
+            "explanation": "Prove a value's exact type at runtime before accessing properties instead of using 'as' casts.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Guard", "Example"],
+                "rows": [
+                  ["typeof", "if (typeof x === \"string\") x.trim()"],
+                  ["in operator", "if (\"error\" in res) showError(res.error)"],
+                  ["instanceof", "if (err instanceof Error) err.message"],
+                  ["Array.isArray()", "if (Array.isArray(v)) v.map(...)"],
+                  ["Nullish check", "if (!el) return; // narrows out null"]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Discriminated Unions (4-State UI)",
+            "tag": "Pattern",
+            "explanation": "Tag union variants with a shared literal field so impossible UI states cannot compile.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "typescript",
+                "content": "type AsyncState<T> =\n  | { status: \"loading\" }\n  | { status: \"error\"; message: string }\n  | { status: \"success\"; data: T };\n\n// TypeScript knows state.data exists only when status === \"success\""
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Functions & Async Return Types",
+            "tag": "Funcs",
+            "explanation": "Type parameters and Promise return types explicitly on exported API helpers.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "typescript",
+                "content": "async function fetchUser(id: string): Promise<User> {\n  const res = await fetch(`/api/users/${id}`);\n  if (!res.ok) throw new Error(`HTTP ${res.status}`);\n  return res.json() as Promise<User>;\n}"
+              }
+            ]
+          },
+          {
+            "title": "Strict tsconfig.json Defaults",
+            "tag": "Config",
+            "explanation": "Enable strict checks early—disabling strict or using @ts-ignore hides real runtime bugs.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Flag", "Why Enable"],
+                "rows": [
+                  ["\"strict\": true", "Enables strictNullChecks & noImplicitAny"],
+                  ["\"noUncheckedIndexedAccess\": true", "arr[0] is T | undefined (prevents crashes)"],
+                  ["\"noEmit\": true", "Typecheck only when bundler builds JS"],
+                  ["\"isolatedModules\": true", "Required by Vite / Next.js / esbuild"]
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "title": "Module 5 · Generics, Utility Types & Type Operators",
+      "footerTopic": "Generics & Utility Types",
+      "columns": [
+        [
+          {
+            "title": "Generic Functions & Constraints",
+            "tag": "Generics",
+            "explanation": "Preserve input/output type relationships without duplicating functions or losing autocomplete.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "typescript",
+                "content": "function byId<T extends { id: string }>(items: T[], id: string): T | undefined {\n  return items.find((item) => item.id === id);\n}"
+              }
+            ]
+          },
+          {
+            "title": "Essential Built-in Utility Types",
+            "tag": "Built-in",
+            "explanation": "Derive update payloads, summaries, and dictionaries from existing interfaces.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Utility", "Result"],
+                "rows": [
+                  ["Partial<T>", "Makes all properties optional (PATCH forms)"],
+                  ["Required<T>", "Makes all optional properties required"],
+                  ["Pick<T, \"id\" | \"name\">", "Keeps only listed keys"],
+                  ["Omit<T, \"password\">", "Removes sensitive or extra keys"],
+                  ["Record<string, number>", "Object map with typed keys & values"],
+                  ["ReturnType<typeof fn>", "Extracts return type of a function"]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "keyof, typeof & Indexed Access",
+            "tag": "Ops",
+            "explanation": "Extract types directly from runtime constants so data and types never drift apart.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "typescript",
+                "content": "const ROLES = { admin: \"Admin\", user: \"Member\" } as const;\ntype RoleKey = keyof typeof ROLES; // \"admin\" | \"user\"\ntype RoleLabel = (typeof ROLES)[RoleKey]; // \"Admin\" | \"Member\""
+              }
+            ]
+          },
+          {
+            "title": "satisfies vs. as const",
+            "tag": "Modern",
+            "explanation": "Validate an object against a type while preserving its exact literal keys and values.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "typescript",
+                "content": "const routes = {\n  home: \"/\",\n  docs: \"/docs\",\n} satisfies Record<string, string>;\n// routes.home keeps literal \"/\" instead of widening to string"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "DOM & Null-Safe Typing",
+            "tag": "DOM",
+            "explanation": "Pass the exact HTMLElement generic to querySelector and guard against null.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "typescript",
+                "content": "const input = document.querySelector<HTMLInputElement>(\"#email\");\nif (!input) return;\nconsole.log(input.value);"
+              }
+            ]
+          },
+          {
+            "title": "Runtime Validation with Zod + z.infer",
+            "tag": "API",
+            "explanation": "TypeScript types disappear at runtime—validate external API/form JSON with Zod first.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "typescript",
+                "content": "const UserSchema = z.object({ id: z.string(), name: z.string() });\ntype ApiUser = z.infer<typeof UserSchema>;\nconst user = UserSchema.parse(await res.json());"
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "title": "Module 5 · TypeScript with React & Next.js",
+      "footerTopic": "React & Event Typing",
+      "columns": [
+        [
+          {
+            "title": "Typing Component Props & Children",
+            "tag": "Props",
+            "explanation": "Use React.ReactNode for children and extend native HTML button/input attributes cleanly.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "typescript",
+                "content": "interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {\n  variant?: \"primary\" | \"ghost\";\n  children: React.ReactNode;\n}\n\nexport function Button({ variant = \"primary\", children, ...rest }: ButtonProps) {\n  return <button {...rest}>{children}</button>;\n}"
+              }
+            ]
+          },
+          {
+            "title": "Typing React Hooks",
+            "tag": "Hooks",
+            "explanation": "Provide explicit generic types when initial state is null or an empty array.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "typescript",
+                "content": "const [user, setUser] = useState<User | null>(null);\nconst [items, setItems] = useState<string[]>([]);\nconst inputRef = useRef<HTMLInputElement>(null);"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Typing Event Handlers",
+            "tag": "Events",
+            "explanation": "Use React's built-in event types so e.target and e.currentTarget are strongly typed.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Handler", "Event Type"],
+                "rows": [
+                  ["onChange (input)", "React.ChangeEvent<HTMLInputElement>"],
+                  ["onSubmit (form)", "React.FormEvent<HTMLFormElement>"],
+                  ["onClick (button)", "React.MouseEvent<HTMLButtonElement>"],
+                  ["onKeyDown", "React.KeyboardEvent<HTMLElement>"]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Safe Error Handling in catch (err)",
+            "tag": "Errors",
+            "explanation": "In strict TypeScript, caught errors are unknown—narrow with instanceof before reading .message.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "typescript",
+                "content": "try {\n  await submitOrder();\n} catch (err: unknown) {\n  const msg = err instanceof Error ? err.message : \"Request failed\";\n  setError(msg);\n}"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Banned TypeScript Anti-Patterns",
+            "tag": "Avoid",
+            "explanation": "Shortcuts like any and non-null assertions defeat TypeScript and cause production crashes.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Avoid", "Use Instead"],
+                "rows": [
+                  ["value: any", "unknown + type guard"],
+                  ["// @ts-ignore", "Fix the root type mismatch"],
+                  ["user!.name", "if (!user) return; or user?.name"],
+                  ["enum Status { ... }", "Union literal: type Status = \"a\" | \"b\""]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Next.js Page & Layout Props",
+            "tag": "Next",
+            "explanation": "In Next.js 15+, params and searchParams in App Router pages are Promises.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "typescript",
+                "content": "interface PageProps {\n  params: Promise<{ slug: string }>;\n  searchParams: Promise<{ q?: string }>;\n}"
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

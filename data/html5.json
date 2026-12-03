@@ -1,0 +1,1332 @@
+{
+  "id": "html5",
+  "moduleNumber": 1,
+  "title": "Module 1: HTML5 Complete Reference",
+  "subtitle": "HTML5 · CSS3 · JavaScript (ES6+)",
+  "author": "Ritu Raj (Yash · @yashrazz.dev)",
+  "pageCount": 6,
+  "cardCount": 45,
+  "pages": [
+    {
+      "pageNumber": 1,
+      "title": "Module 1 · HTML5 Boilerplate, Head, Metadata & Links",
+      "footerTopic": "Module 1 · Page 1: Boilerplate, Head, Meta, Links & SEO",
+      "columns": [
+        [
+          {
+            "title": "HTML5 Boilerplate Anatomy",
+            "tag": "Core",
+            "explanation": "Every HTML5 document starts here so browsers render in Standards Mode.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "html",
+                "content": "<!DOCTYPE html>\n<html lang=\"en\" dir=\"ltr\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\"\n    content=\"width=device-width, initial-scale=1.0\" />\n  <title>Ritu Raj — Full-Stack Developer</title>\n  <link rel=\"stylesheet\" href=\"/css/main.css\" />\n  <script type=\"module\" src=\"/js/app.js\"></script>\n</head>\n<body>\n  <!-- Visible page content -->\n</body>\n</html>"
+              },
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  [
+                    "<!DOCTYPE html>",
+                    "Triggers Standards Mode; prevents Quirks Mode box bugs."
+                  ],
+                  [
+                    "lang=\"en\"",
+                    "Declares language for screen readers, spellcheck & SEO."
+                  ],
+                  [
+                    "dir=\"ltr|rtl\"",
+                    "Text directionality ( auto for user-generated text)."
+                  ],
+                  [
+                    "charset=\"UTF-8\"",
+                    "Must sit in first 1024 bytes; supports all Unicode."
+                  ],
+                  [
+                    "<title>",
+                    "50–60 chars; shown in tabs, bookmarks & search results."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Script Loading & <noscript>",
+            "tag": "Perf",
+            "explanation": "Controls when external JavaScript downloads and executes so scripts never block initial HTML rendering.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Tag / Attr", "Download & Execution Order"],
+                "rows": [
+                  [
+                    "<script src>",
+                    "Blocks HTML parsing while fetching & running."
+                  ],
+                  ["defer", "Parallel fetch; runs in order after HTML parses."],
+                  [
+                    "async",
+                    "Parallel fetch; runs immediately when ready (analytics)."
+                  ],
+                  [
+                    "type=\"module\"",
+                    "Deferred by default, strict mode, allows import ."
+                  ],
+                  [
+                    "nomodule",
+                    "Fallback script ignored by modern ES6+ browsers."
+                  ],
+                  ["<noscript>", "Fallback UI shown if JavaScript is disabled."]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "<base> & Document Root",
+            "tag": "Head",
+            "explanation": "Sets default base URL and target for all relative links on a page (max 1 per <head> ).",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "html",
+                "content": "<base href=\"https://yashrazz.dev/docs/\" target=\"_self\" />"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Essential <meta> Tags",
+            "tag": "Meta",
+            "explanation": "Defines character encoding, responsive viewport scaling, SEO descriptions, and social sharing previews.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Name / Attr", "Purpose & Best Practice"],
+                "rows": [
+                  [
+                    "viewport",
+                    "Scales CSS pixels to device width. Never add user-scalable=no (breaks WCAG zoom)."
+                  ],
+                  [
+                    "description",
+                    "140–160 char summary displayed in Google snippets."
+                  ],
+                  [
+                    "author",
+                    "Creator name ( content=\"Ritu Raj (@yashrazz.dev)\" )."
+                  ],
+                  [
+                    "robots",
+                    "index, follow or noindex, nofollow for private pages."
+                  ],
+                  [
+                    "theme-color",
+                    "Tints mobile browser UI bar (supports media query)."
+                  ],
+                  [
+                    "color-scheme",
+                    "light dark prevents white flash before CSS loads."
+                  ],
+                  [
+                    "referrer",
+                    "strict-origin-when-cross-origin protects URL params."
+                  ],
+                  [
+                    "http-equiv",
+                    "refresh or CSP header fallback ( Content-Security-Policy )."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "<link> & rel Attributes",
+            "tag": "Links",
+            "explanation": "Connects external stylesheets, icons, preconnect hints, and canonical URLs to the document.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["rel Value", "What It Binds"],
+                "rows": [
+                  [
+                    "stylesheet",
+                    "External CSS file (render-blocking to avoid FOUC)."
+                  ],
+                  [
+                    "canonical",
+                    "Master URL to prevent duplicate-content SEO penalty."
+                  ],
+                  ["icon", "Browser tab favicon (SVG vector or 32×32 PNG)."],
+                  [
+                    "apple-touch-icon",
+                    "180×180 PNG icon for iOS home screen bookmarks."
+                  ],
+                  [
+                    "manifest",
+                    "Links site.webmanifest for PWA install metadata."
+                  ],
+                  [
+                    "preconnect",
+                    "Early DNS + TCP + TLS handshake to third-party origins."
+                  ],
+                  [
+                    "dns-prefetch",
+                    "Lightweight DNS-only lookup for secondary domains."
+                  ],
+                  [
+                    "preload",
+                    "High-priority fetch for current page ( as=\"font|image\" )."
+                  ],
+                  [
+                    "prefetch",
+                    "Low-priority fetch for likely next page navigation."
+                  ],
+                  [
+                    "alternate",
+                    "RSS feed or translated page ( hreflang=\"ja\" )."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "HTML Character Entities",
+            "tag": "Symbols",
+            "explanation": "Reserved symbols and special characters escaped so browsers render them as text instead of markup.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  ["< → <", "> → >", "& → &", "\" → \""],
+                  ["' → '", "→ space", "© → ©", "® → ®"],
+                  ["™ → ™", "— → —", "→ → →", "× → ×"]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Favicons, Manifest & Hints",
+            "tag": "Code",
+            "explanation": "Quick reference and syntax breakdown for Favicons, Manifest & Hints.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "html",
+                "content": "<!-- Complete Cross-Device Favicon Setup -->\n<link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n<link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/icon-32.png\" />\n<link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/apple.png\" />\n<link rel=\"manifest\" href=\"/site.webmanifest\" />\n<meta name=\"theme-color\" content=\"#1c1b1a\" />\n\n<!-- Preconnect & Critical Font Preload -->\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\n<link rel=\"preload\" href=\"/fonts/inter.woff2\"\n  as=\"font\" type=\"font/woff2\" crossorigin />"
+              }
+            ]
+          },
+          {
+            "title": "SEO, OpenGraph & Twitter Cards",
+            "tag": "Social",
+            "explanation": "Quick reference and syntax breakdown for SEO, OpenGraph & Twitter Cards.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "html",
+                "content": "<meta name=\"description\"\n  content=\"Ritu Raj (@yashrazz.dev) — Full-stack builds.\" />\n<link rel=\"canonical\" href=\"https://yashrazz.dev/\" />\n\n<!-- OpenGraph (Discord, LinkedIn, WhatsApp) -->\n<meta property=\"og:type\" content=\"website\" />\n<meta property=\"og:site_name\" content=\"yashrazz.dev\" />\n<meta property=\"og:title\" content=\"Ritu Raj — Web Developer\" />\n<meta property=\"og:description\"\n  content=\"React, Next.js, TypeScript & Node.js.\" />\n<meta property=\"og:url\" content=\"https://yashrazz.dev/\" />\n<meta property=\"og:image\"\n  content=\"https://yashrazz.dev/og-cover.jpg\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />"
+              }
+            ]
+          },
+          {
+            "title": "JSON-LD Structured Data",
+            "tag": "SEO",
+            "explanation": "Quick reference and syntax breakdown for JSON-LD Structured Data.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "html",
+                "content": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Person\",\n  \"name\": \"Ritu Raj\",\n  \"alternateName\": \"Yash\",\n  \"url\": \"https://yashrazz.dev\",\n  \"jobTitle\": \"Full-Stack Web Developer\"\n}\n</script>"
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "title": "Module 1 · Semantic Landmarks, Divs, Text & Lists",
+      "footerTopic": "Module 1 · Page 2: Semantic Landmarks, Divs & Text",
+      "columns": [
+        [
+          {
+            "title": "Semantic Landmarks Explained",
+            "tag": "Layout",
+            "explanation": "Meaningful structural tags that give screen readers and search engines a clear map of the page.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Tag", "Purpose & Strict Rules"],
+                "rows": [
+                  [
+                    "<header>",
+                    "Introductory content: brand logo, top nav, or an <article> title/date."
+                  ],
+                  [
+                    "<nav>",
+                    "Major navigation blocks only. Add aria-label when 2+ navs exist."
+                  ],
+                  [
+                    "<main>",
+                    "Unique core content. Max 1 visible per page; never inside <article> ."
+                  ],
+                  [
+                    "<section>",
+                    "Thematic group of content; should have a heading ( <h2> – <h6> )."
+                  ],
+                  [
+                    "<article>",
+                    "Self-contained, reusable item (blog post, project card, comment)."
+                  ],
+                  [
+                    "<aside>",
+                    "Tangential content: sidebar, bio, TOC, or related links."
+                  ],
+                  [
+                    "<footer>",
+                    "Closing metadata: copyright, legal links, author attribution."
+                  ],
+                  [
+                    "<search>",
+                    "Modern semantic wrapper for search/filter controls."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "<div> & <span> vs Semantics",
+            "tag": "Generic",
+            "explanation": "Generic containers used only for styling or layout when no semantic HTML element fits.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  [
+                    "<div>",
+                    "Block-level generic box. Use only for CSS Grid/Flex layout wrappers when no semantic tag applies."
+                  ],
+                  [
+                    "<span>",
+                    "Inline generic box. Use for styling a word, badge, or icon inside text."
+                  ]
+                ]
+              },
+              {
+                "type": "note",
+                "content": "Anti-Pattern: Never write <div onclick=\"...\"> —it lacks Tab focus, Enter / Space activation, and ARIA role. Always use <button> ."
+              }
+            ]
+          },
+          {
+            "title": "Heading Hierarchy (h1–h6)",
+            "tag": "Outline",
+            "explanation": "Logical outline levels from main page title (h1) down to subsections—never skip levels for styling.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  ["<h1>", "One per page for the primary title (48px+ hero)."],
+                  [
+                    "<h2> – <h6>",
+                    "Never skip levels (no h2 → h4 ); style size with CSS."
+                  ],
+                  ["<hgroup>", "Groups a heading with a subtitle <p> ."]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Page Layout Wireframe",
+            "tag": "Visual",
+            "explanation": "Visual blueprint showing how semantic landmarks nest inside a standard responsive web page.",
+            "blocks": [
+              {
+                "type": "diagram",
+                "variant": "wireframe",
+                "html": "<div class=\"wireframe\">\n<div class=\"wf-box\">&lt;header&gt; Brand + &lt;nav aria-label=\"Primary\"&gt;</div>\n<div class=\"wf-main-wrap\">\n<div class=\"wf-main-col\">\n<div style=\"font-weight:700; color:var(--accent-dark);\">&lt;main id=\"main-content\"&gt;</div>\n<div class=\"wf-sub\">&lt;section aria-labelledby=\"proj-hd\"&gt;\n                    <div style=\"margin-top:2px; border:1px solid #94a3b8; background:#fff; padding:2px;\">&lt;article&gt;\n                      Project Card</div>\n</div>\n</div>\n<div class=\"wf-sub\" style=\"display:flex; align-items:center; justify-content:center;\">\n                  &lt;aside&gt;<br/>Sidebar / Bio</div>\n</div>\n<div class=\"wf-box\">&lt;footer&gt; © 2026 Ritu Raj (@yashrazz.dev)</div>\n</div>"
+              }
+            ]
+          },
+          {
+            "title": "Inline Text Semantics (Complete)",
+            "tag": "Text",
+            "explanation": "Inline elements that add meaning (emphasis, code, time, abbreviations) rather than just visual style.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Element", "Semantic Meaning"],
+                "rows": [
+                  ["<strong> / <b>", "Serious importance vs stylistic bold."],
+                  ["<em> / <i>", "Spoken stress vs technical term/voice."],
+                  ["<mark>", "Highlighted search match or reference."],
+                  ["<small>", "Side comments, copyright, legal print."],
+                  [
+                    "<s> / <del> / <ins>",
+                    "Outdated price vs diff removed/added."
+                  ],
+                  [
+                    "<code> / <pre>",
+                    "Inline code vs whitespace-preserved block."
+                  ],
+                  [
+                    "<kbd> / <samp>",
+                    "Keyboard input ( Ctrl+P ) vs terminal output."
+                  ],
+                  ["<var>", "Math or programming variable ( x )."],
+                  ["<abbr title>", "Abbreviation with expansion tooltip."],
+                  ["<q> / <cite>", "Inline quote vs title of a creative work."],
+                  ["<sub> / <sup>", "Subscript (H 2 O) & superscript (2 8 )."],
+                  ["<time datetime>", "Machine-readable ISO date/time."],
+                  ["<data value>", "Links human text to machine ID/price."],
+                  [
+                    "<ruby><rt><rp>",
+                    "Ruby pronunciation annotations (furigana)."
+                  ],
+                  [
+                    "<bdo dir> / <wbr>",
+                    "Override text direction / optional line break."
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Portfolio Semantic Skeleton",
+            "tag": "Code",
+            "explanation": "Quick reference and syntax breakdown for Portfolio Semantic Skeleton.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "html",
+                "content": "<body>\n  <a href=\"#main\" class=\"skip-link\">Skip to content</a>\n\n  <header>\n    <a href=\"/\" aria-label=\"Home\">yashrazz.dev</a>\n    <nav aria-label=\"Primary\">\n      <ul>\n        <li><a href=\"/work\" aria-current=\"page\">Work</a></li>\n        <li><a href=\"/contact\">Contact</a></li>\n      </ul>\n    </nav>\n  </header>\n\n  <main id=\"main\">\n    <h1>Ritu Raj — Engineering Builds</h1>\n    <div class=\"bento-grid\">\n      <section aria-labelledby=\"apps-hd\">\n        <h2 id=\"apps-hd\">Production Apps</h2>\n        <article class=\"card\">\n          <h3>API Rate Limiter</h3>\n          <p>Node.js + Redis sliding window.</p>\n        </article>\n      </section>\n      <aside aria-label=\"Stack\">\n        <h2>Core Stack</h2>\n        <p>React, Next.js, TypeScript, Node.js</p>\n      </aside>\n    </div>\n  </main>\n\n  <footer>\n    <address>Bihar, India · <a href=\"mailto:hi@yashrazz.dev\">Email</a></address>\n  </footer>\n</body>"
+              }
+            ]
+          },
+          {
+            "title": "Lists, Quotes & Grouping",
+            "tag": "Flow",
+            "explanation": "Quick reference and syntax breakdown for Lists, Quotes & Grouping.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  ["<ul> / <li>", "Unordered bullet list (nav items, tags)."],
+                  [
+                    "<ol> / <li>",
+                    "Ordered steps ( start=\"5\" , reversed , type=\"A\" )."
+                  ],
+                  ["<dl>/<dt>/<dd>", "Key-value metadata list (specs, FAQs)."],
+                  ["<blockquote>", "Block quote; pair with cite=\"url\" ."],
+                  ["<figure>", "Self-contained image/code + <figcaption> ."],
+                  ["<hr>", "Thematic topic break (not just a visual line)."]
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "title": "Module 1 · Links, Global Attributes, Media, Graphics & Tables",
+      "footerTopic": "Module 1 · Page 3: Links, Global Attributes, Media & Tables",
+      "columns": [
+        [
+          {
+            "title": "Hyperlinks (<a>) & Attributes",
+            "tag": "Nav",
+            "explanation": "Creates navigation links, downloads, mail/phone triggers, and safe external tabs with rel='noopener'.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Attribute / Value", "Behavior & Security"],
+                "rows": [
+                  ["href=\"/projects\"", "Root-relative internal URL."],
+                  [
+                    "href=\"#contact\"",
+                    "Smooth-scrolls to element with id=\"contact\" ."
+                  ],
+                  [
+                    "mailto: / tel:",
+                    "Opens mail client or mobile phone dialer."
+                  ],
+                  [
+                    "target=\"_blank\"",
+                    "New tab. Always pair with rel=\"noopener noreferrer\" ."
+                  ],
+                  [
+                    "download=\"cv.pdf\"",
+                    "Downloads same-origin file instead of opening."
+                  ],
+                  [
+                    "rel=\"nofollow\"",
+                    "Tells crawlers not to pass SEO link equity."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Global HTML Attributes",
+            "tag": "All Tags",
+            "explanation": "Standard attributes (id, class, data-*, hidden, inert, tabindex) supported across all HTML elements.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  [
+                    "id / class",
+                    "Unique page ID vs reusable CSS/JS class list."
+                  ],
+                  [
+                    "data-*",
+                    "Custom payload ( data-id=\"7\" → el.dataset.id )."
+                  ],
+                  ["hidden", "Hides element visually & from assistive tech."],
+                  [
+                    "inert",
+                    "Disables clicks, selection & focus on background UI."
+                  ],
+                  [
+                    "tabindex=\"0|-1\"",
+                    "0 adds to Tab order; -1 allows JS .focus() only."
+                  ],
+                  [
+                    "contenteditable",
+                    "Makes element text editable in-place by user."
+                  ],
+                  [
+                    "draggable=\"true\"",
+                    "Enables HTML5 Drag & Drop API events."
+                  ],
+                  [
+                    "spellcheck",
+                    "\"false\" disables red underlines on code inputs."
+                  ],
+                  [
+                    "translate=\"no\"",
+                    "Stops Google Translate from altering brand names."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "data-* & inert Example",
+            "tag": "Code",
+            "explanation": "Quick reference and syntax breakdown for data-* & inert Example.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "html",
+                "content": "<button type=\"button\" data-tab=\"react\">React</button>\n<div id=\"page-bg\" inert>Background locked while modal open</div>"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Responsive Images & <picture>",
+            "tag": "Media",
+            "explanation": "Delivers crisp, properly sized images across viewports and formats (WebP/AVIF) without layout shift.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "html",
+                "content": "<!-- Zero-CLS image + responsive srcset -->\n<img src=\"/img/hero-800.webp\"\n  srcset=\"/img/hero-400.webp 400w, /img/hero-800.webp 800w\"\n  sizes=\"(max-width: 600px) 100vw, 50vw\"\n  alt=\"Workspace setup\" width=\"800\" height=\"450\"\n  loading=\"lazy\" decoding=\"async\" />\n\n<!-- Format & dark-mode switching -->\n<picture>\n  <source srcset=\"/shot.avif\" type=\"image/avif\" />\n  <img src=\"/shot.jpg\" alt=\"Dashboard UI\" />\n</picture>"
+              },
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  [
+                    "alt=\"\"",
+                    "Empty alt hides decorative icons from screen readers."
+                  ],
+                  [
+                    "fetchpriority=\"high\"",
+                    "Boosts LCP hero image (pair with loading=\"eager\" )."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Audio, Video & Captions",
+            "tag": "AV",
+            "explanation": "Native browser media players with fallback sources, poster frames, and accessible subtitle tracks.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "html",
+                "content": "<video controls muted playsinline poster=\"/thumb.jpg\">\n  <source src=\"/demo.mp4\" type=\"video/mp4\" />\n  <track kind=\"captions\" src=\"/subs.vtt\" srclang=\"en\" default />\n</video>\n<audio controls preload=\"metadata\" src=\"/voice.mp3\"></audio>"
+              }
+            ]
+          },
+          {
+            "title": "Image Maps (<map> & <area>)",
+            "tag": "Zones",
+            "explanation": "Defines clickable geometric regions inside a single image.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "html",
+                "content": "<img src=\"/arch.png\" usemap=\"#archmap\" alt=\"System map\" />\n<map name=\"archmap\">\n  <area shape=\"rect\" coords=\"0,0,120,80\" href=\"#api\" alt=\"API\" />\n</map>"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Embeds: <iframe>, <svg> & <canvas>",
+            "tag": "Graphics",
+            "explanation": "Quick reference and syntax breakdown for Embeds: <iframe>, <svg> & <canvas>.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "html",
+                "content": "<!-- Sandboxed iframe with accessible title -->\n<iframe src=\"https://demo.yashrazz.dev\"\n  title=\"Interactive demo\" loading=\"lazy\"\n  sandbox=\"allow-scripts allow-same-origin\"></iframe>\n\n<!-- Crisp vector SVG (scalable, CSS-stylable) -->\n<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" aria-hidden=\"true\">\n  <path d=\"M5 12h14\" stroke=\"currentColor\" stroke-width=\"2\" />\n</svg>\n\n<!-- Pixel-based 2D/WebGL drawing surface -->\n<canvas id=\"chart\" width=\"400\" height=\"200\"></canvas>"
+              }
+            ]
+          },
+          {
+            "title": "Semantic Data Tables (Complete)",
+            "tag": "Data",
+            "explanation": "Quick reference and syntax breakdown for Semantic Data Tables (Complete).",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "html",
+                "content": "<table>\n  <caption>Service Latency Benchmarks</caption>\n  <colgroup><col span=\"2\" class=\"col-main\" /></colgroup>\n  <thead>\n    <tr><th scope=\"col\">Route</th><th scope=\"col\">P95</th></tr>\n  </thead>\n  <tbody>\n    <tr><th scope=\"row\">/health</th><td>12ms</td></tr>\n  </tbody>\n  <tfoot>\n    <tr><td colspan=\"2\">Measured in Node 22</td></tr>\n  </tfoot>\n</table>"
+              },
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  [
+                    "scope=\"col|row\"",
+                    "Binds header cell to its column or row for a11y."
+                  ],
+                  [
+                    "colspan / rowspan",
+                    "Spans cell across multiple columns or rows."
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "pageNumber": 4,
+      "title": "Module 1 · Complete Forms, Inputs, Buttons & WCAG",
+      "footerTopic": "Module 1 · Page 4: Forms, Inputs, Buttons & WCAG",
+      "columns": [
+        [
+          {
+            "title": "All 22 HTML5 <input> Types",
+            "tag": "Complete",
+            "explanation": "Built-in browser input controls that provide native validation and mobile keyboard optimization.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["type=\"...\"", "Control & Behavior"],
+                "rows": [
+                  [
+                    "text / search",
+                    "Single-line text; search adds clear × button."
+                  ],
+                  [
+                    "email / url / tel",
+                    "Format checks + dedicated mobile keyboards."
+                  ],
+                  ["password", "Masked entry; pair with autocomplete ."],
+                  ["number / range", "Stepper vs slider ( min , max , step )."],
+                  ["checkbox", "Independent multi-select toggle ( checked )."],
+                  ["radio", "Single choice in group sharing same name ."],
+                  ["date / time", "Native calendar & clock pickers."],
+                  [
+                    "datetime-local / month / week",
+                    "Local timestamp, month, or ISO week picker."
+                  ],
+                  ["color", "OS color swatch picker (returns #rrggbb )."],
+                  ["file", "File upload ( accept=\"image/*\" , multiple )."],
+                  [
+                    "hidden",
+                    "Invisible payload (e.g. CSRF token) sent on submit."
+                  ],
+                  [
+                    "submit / reset / button / image",
+                    "Form action inputs (prefer <button> for styling)."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Radio, Checkbox & <button>",
+            "tag": "Code",
+            "explanation": "Quick reference and syntax breakdown for Radio, Checkbox & <button>.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "html",
+                "content": "<fieldset>\n  <legend>Preferred Stack</legend>\n  <input type=\"radio\" id=\"r-react\" name=\"stack\" value=\"react\" checked />\n  <label for=\"r-react\">React / Next.js</label>\n  <input type=\"radio\" id=\"r-node\" name=\"stack\" value=\"node\" />\n  <label for=\"r-node\">Node.js API</label>\n</fieldset>\n\n<input type=\"checkbox\" id=\"nda\" name=\"nda\" required />\n<label for=\"nda\">Require NDA</label>\n\n<!-- Always specify button type! -->\n<button type=\"button\">Preview</button>\n<button type=\"reset\">Clear</button>\n<button type=\"submit\">Submit</button>"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Form & Validation Attributes",
+            "tag": "Rules",
+            "explanation": "HTML attributes that enforce required fields, patterns, lengths, and native browser constraint validation.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  [
+                    "action / method",
+                    "Endpoint URL + GET / POST ( enctype=\"multipart/form-data\" for files)."
+                  ],
+                  [
+                    "novalidate",
+                    "Disables native tooltips when using custom JS validation."
+                  ],
+                  ["required", "Field cannot be empty ( :invalid CSS hook)."],
+                  [
+                    "pattern=\"regex\"",
+                    "Regex validation; pair with title error hint."
+                  ],
+                  ["minlength / maxlength", "Min/max character count allowed."],
+                  [
+                    "autocomplete",
+                    "name , email , username , current-password , new-password , one-time-code , off ."
+                  ],
+                  [
+                    "inputmode",
+                    "numeric , decimal , email , search mobile keyboard."
+                  ],
+                  [
+                    "readonly vs disabled",
+                    "readonly submits & focuses; disabled does neither."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Select, Datalist, Textarea & Output",
+            "tag": "Code",
+            "explanation": "Quick reference and syntax breakdown for Select, Datalist, Textarea & Output.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "html",
+                "content": "<label for=\"tier\">Engagement</label>\n<select id=\"tier\" name=\"tier\" required>\n  <optgroup label=\"Sprint\">\n    <option value=\"mvp\">2-Week MVP</option>\n    <option value=\"audit\">UI/Security Audit</option>\n  </optgroup>\n</select>\n\n<!-- Searchable suggestions via <datalist> -->\n<input list=\"cities\" name=\"city\" aria-label=\"City\" />\n<datalist id=\"cities\">\n  <option value=\"Patna\"><option value=\"Bengaluru\">\n</datalist>\n\n<label for=\"msg\">Notes</label>\n<textarea id=\"msg\" rows=\"2\" maxlength=\"400\"></textarea>\n\n<!-- Live calculation with <output> -->\n<input type=\"range\" id=\"hrs\" min=\"1\" max=\"40\" />\n<output name=\"total\" for=\"hrs\">10h</output>"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "Native UI: Dialog, Details & Meter",
+            "tag": "Zero-JS",
+            "explanation": "Quick reference and syntax breakdown for Native UI: Dialog, Details & Meter.",
+            "blocks": [
+              {
+                "type": "code",
+                "lang": "html",
+                "content": "<!-- Native modal with Esc & ::backdrop -->\n<dialog id=\"confirm\" aria-labelledby=\"dlg-t\">\n  <h2 id=\"dlg-t\">Confirm Action</h2>\n  <form method=\"dialog\"><button>Close</button></form>\n</dialog>\n\n<!-- Zero-JS accordion -->\n<details open>\n  <summary>Tech Stack</summary>\n  <p>TypeScript, React, Next.js, Node.js</p>\n</details>\n\n<!-- Progress vs Gauge Meter -->\n<progress value=\"75\" max=\"100\">75%</progress>\n<meter value=\"85\" min=\"0\" max=\"100\" low=\"40\" high=\"80\" optimum=\"90\"></meter>"
+              }
+            ]
+          },
+          {
+            "title": "WCAG & ARIA Complete Guide",
+            "tag": "A11y",
+            "explanation": "Accessibility guidelines, keyboard focus rules, and ARIA attributes for inclusive UI components.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Attribute", "When to Use"],
+                "rows": [
+                  ["aria-label", "Names icon-only buttons ( \"Close menu\" )."],
+                  [
+                    "aria-labelledby",
+                    "Links region/dialog to visible heading ID."
+                  ],
+                  [
+                    "aria-describedby",
+                    "Links input to hint or error message ID."
+                  ],
+                  [
+                    "aria-invalid=\"true\"",
+                    "Flags failed validation for screen readers."
+                  ],
+                  [
+                    "aria-live=\"polite\"",
+                    "Announces async status/toasts without stealing focus."
+                  ],
+                  [
+                    "aria-expanded",
+                    "Toggles \"true\" / \"false\" on menus & accordions."
+                  ],
+                  [
+                    "aria-controls",
+                    "Points trigger button to controlled panel ID."
+                  ],
+                  [
+                    "aria-current=\"page\"",
+                    "Marks active route inside <nav> ."
+                  ],
+                  [
+                    "aria-hidden=\"true\"",
+                    "Hides decorative SVGs/icons from assistive tech."
+                  ],
+                  [
+                    "role=\"status|alert\"",
+                    "Live regions ( alert interrupts immediately)."
+                  ]
+                ]
+              },
+              {
+                "type": "note",
+                "content": "First Rule of ARIA: Never add ARIA if native HTML ( <button> , <select> , <dialog> ) already provides it."
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "pageNumber": 5,
+      "title": "Module 1 · Remaining Tags, Events, Deprecated & HTTP Status",
+      "footerTopic": "Module 1 · Page 5: Remaining Tags, Events, Migration & HTTP Status",
+      "columns": [
+        [
+          {
+            "title": "Additional Tags, Attrs & Entities",
+            "tag": "Core",
+            "explanation": "Useful specialized HTML elements, attributes, and entities beyond everyday layouts.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Item", "Usage & Details"],
+                "rows": [
+                  [
+                    "<br />",
+                    "Line break inside addresses/poems only; use CSS margin for spacing."
+                  ],
+                  ["<dfn>", "Marks the defining instance of a technical term."],
+                  [
+                    "<menu>",
+                    "Semantic <ul> alternative for toolbar/action buttons."
+                  ],
+                  [
+                    "<style>",
+                    "Inline CSS block in <head> (critical above-the-fold CSS)."
+                  ],
+                  [
+                    "<object> / <embed>",
+                    "Embeds external PDFs/SVGs ( data=\"/cv.pdf\" type=\"application/pdf\" )."
+                  ],
+                  [
+                    "accesskey=\"k\"",
+                    "Assigns OS keyboard shortcut ( Alt + Shift +key)."
+                  ],
+                  [
+                    "style=\"...\"",
+                    "Inline CSS override (high specificity; avoid in static HTML)."
+                  ],
+                  ["Entities", "€ € · £ £ · • • · … … · @ @"]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Deprecated HTML4 → Modern HTML5",
+            "tag": "Migration",
+            "explanation": "Legacy presentational tags removed from HTML5 and the modern semantic/CSS replacements to use instead.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Obsolete Tag", "Modern Replacement"],
+                "rows": [
+                  ["<acronym>", "Use <abbr title=\"...\">"],
+                  ["<big> , <font>", "CSS font-size , color , font-family"],
+                  ["<center>", "CSS Flexbox ( justify-content: center )"],
+                  ["<strike>", "<del> (edited) or <s> (no longer valid)"],
+                  ["<tt>", "<code> , <kbd> , or <samp>"],
+                  [
+                    "<frameset> / <frame>",
+                    "CSS Grid layout or sandboxed <iframe>"
+                  ],
+                  ["<applet> / <dir>", "JS + <canvas> / standard <ul>"]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "HTML Event Attributes (on*)",
+            "tag": "Events",
+            "explanation": "Inline event hooks supported by HTML elements—prefer addEventListener or event delegation in production JS.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  ["Window/Doc", "onload , onunload , onresize , onscroll"],
+                  [
+                    "Form",
+                    "onsubmit , onreset , onchange , oninput , onfocus , onblur , onselect"
+                  ],
+                  [
+                    "Mouse/Key",
+                    "onclick , ondblclick , onmousedown , onmouseover , onkeydown"
+                  ],
+                  ["Media", "onabort , onerror , onended"]
+                ]
+              },
+              {
+                "type": "note",
+                "content": "Security Rule: Strict CSP headers block inline onclick=\"...\" . Always bind events in JS with addEventListener() ."
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "HTTP 1XX Informational & 2XX Success",
+            "tag": "HTTP",
+            "explanation": "Server response codes confirming request receipt (1xx) or successful processing (2xx).",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Code", "Meaning & When It Fires"],
+                "rows": [
+                  ["100", "Continue: Client may send request body."],
+                  ["101", "Switching Protocols: Upgrading HTTP to WebSockets."],
+                  [
+                    "103",
+                    "Early Hints: Preload CSS/fonts before full HTML arrives."
+                  ],
+                  ["200", "OK: Standard successful GET / PUT response."],
+                  [
+                    "201",
+                    "Created: New resource created (typical POST success)."
+                  ],
+                  ["202", "Accepted: Queued for async background processing."],
+                  [
+                    "204",
+                    "No Content: Success with empty body ( DELETE / PATCH )."
+                  ],
+                  [
+                    "206",
+                    "Partial Content: Byte-range streaming (video/audio seek)."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "HTTP 3XX Redirection",
+            "tag": "Routing",
+            "explanation": "Status codes instructing the browser or client to follow a new or cached URL.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Code", "Meaning & Cache Behavior"],
+                "rows": [
+                  [
+                    "301",
+                    "Moved Permanently: SEO equity transfers; method may change to GET ."
+                  ],
+                  [
+                    "302",
+                    "Found: Temporary redirect (legacy; may flip POST to GET )."
+                  ],
+                  [
+                    "304",
+                    "Not Modified: Browser uses cached asset (via ETag )."
+                  ],
+                  [
+                    "307",
+                    "Temporary Redirect: Keeps original HTTP method & body."
+                  ],
+                  [
+                    "308",
+                    "Permanent Redirect: Keeps original HTTP method & body."
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "HTTP 4XX Client Errors",
+            "tag": "Client",
+            "explanation": "Status codes indicating invalid input, missing auth, forbidden access, or missing routes on the client request.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Code", "Meaning & Debugging Fix"],
+                "rows": [
+                  [
+                    "400",
+                    "Bad Request: Malformed JSON or missing query params."
+                  ],
+                  ["401", "Unauthorized: Missing or expired JWT / auth token."],
+                  [
+                    "403",
+                    "Forbidden: Valid auth, but user lacks permission/role."
+                  ],
+                  ["404", "Not Found: Wrong route URL or deleted resource ID."],
+                  [
+                    "405",
+                    "Method Not Allowed: e.g. sending GET to a POST -only route."
+                  ],
+                  [
+                    "408",
+                    "Request Timeout: Client took too long sending payload."
+                  ],
+                  [
+                    "409",
+                    "Conflict: Duplicate email/slug or version mismatch."
+                  ],
+                  [
+                    "413",
+                    "Content Too Large: Upload exceeds server body limit."
+                  ],
+                  [
+                    "415",
+                    "Unsupported Media Type: Missing Content-Type: application/json ."
+                  ],
+                  [
+                    "422",
+                    "Unprocessable Content: Valid JSON, failed schema validation (Zod)."
+                  ],
+                  [
+                    "429",
+                    "Too Many Requests: Rate limit hit; check Retry-After header."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "HTTP 5XX Server Errors",
+            "tag": "Server",
+            "explanation": "Status codes indicating unhandled crashes, bad upstream gateways, or overloaded servers.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Code", "Meaning & Cause"],
+                "rows": [
+                  [
+                    "500",
+                    "Internal Server Error: Unhandled exception in backend code."
+                  ],
+                  [
+                    "502",
+                    "Bad Gateway: Reverse proxy (Nginx/Cloudflare) got invalid upstream response."
+                  ],
+                  [
+                    "503",
+                    "Service Unavailable: Server overloaded or in maintenance."
+                  ],
+                  [
+                    "504",
+                    "Gateway Timeout: Upstream API/DB didn't respond in time."
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "pageNumber": 6,
+      "title": "Module 1 · Complete Events, Entities, Legacy Tags & HTTP Status",
+      "footerTopic": "Module 1 · Page 6: Complete Reference Index",
+      "columns": [
+        [
+          {
+            "title": "HTML Events: Complete List",
+            "tag": "Events",
+            "explanation": "Quick reference and syntax breakdown for HTML Events: Complete List.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": [],
+                "rows": [
+                  [
+                    "Window / Body",
+                    "onload , onunload , onbeforeunload , onresize , onscroll , onerror , onhashchange , onpopstate , onpageshow , onpagehide , ononline , onoffline , onstorage"
+                  ],
+                  [
+                    "Form",
+                    "onchange , oninput , onfocus , onblur , onselect , onreset , onsubmit , oninvalid , onsearch"
+                  ],
+                  ["Keyboard", "onkeydown , onkeypress , onkeyup"],
+                  [
+                    "Mouse",
+                    "onclick , ondblclick , onmousedown , onmouseup , onmousemove , onmouseover , onmouseout , onmouseenter , onmouseleave , oncontextmenu , onwheel"
+                  ],
+                  [
+                    "Drag & Drop",
+                    "ondrag , ondragstart , ondragend , ondragenter , ondragover , ondragleave , ondrop"
+                  ],
+                  ["Clipboard", "oncopy , oncut , onpaste"],
+                  [
+                    "Media",
+                    "onabort , oncanplay , oncanplaythrough , ondurationchange , onemptied , onended , onerror , onloadeddata , onloadedmetadata , onloadstart , onpause , onplay , onplaying , onprogress , onratechange , onseeked , onseeking , onstalled , onsuspend , ontimeupdate , onvolumechange , onwaiting"
+                  ],
+                  [
+                    "Misc",
+                    "ontoggle , onshow , onanimationstart , onanimationend , ontransitionend"
+                  ]
+                ]
+              },
+              {
+                "type": "note",
+                "content": "Tip: onclick = <button onclick=\"fn()\"> . Prefer el.addEventListener(\"click\", fn) ."
+              }
+            ]
+          },
+          {
+            "title": "Entities Reference",
+            "tag": "Symbols",
+            "explanation": "Quick reference and syntax breakdown for Entities Reference.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Char", "Named", "Number"],
+                "rows": [
+                  ["\"", "\"", "\""],
+                  ["&", "&", "&"],
+                  ["<", "<", "<"],
+                  [">", ">", ">"],
+                  ["@", "—", "@"],
+                  ["€", "€", "€"],
+                  ["•", "•", "•"],
+                  ["™", "™", "™"],
+                  ["£", "£", "£"],
+                  ["©", "©", "©"],
+                  ["®", "®", "®"],
+                  ["NBSP", "", ""],
+                  ["¥", "¥", "¥"],
+                  ["°", "°", "°"],
+                  ["×", "×", "×"],
+                  ["÷", "÷", "÷"],
+                  ["…", "…", "…"],
+                  ["—", "—", "—"]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "HTTP 1XX Information",
+            "tag": "1XX",
+            "explanation": "Quick reference and syntax breakdown for HTTP 1XX Information.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Code", "Meaning"],
+                "rows": [
+                  ["100", "Continue: headers received; client may send body."],
+                  [
+                    "101",
+                    "Switching Protocols: server agrees to switch (e.g. WebSocket)."
+                  ],
+                  ["102", "Processing: WebDAV, request still in progress."],
+                  [
+                    "103",
+                    "Early Hints / Checkpoint: preload hints before final response."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "HTTP 2XX Successful",
+            "tag": "2XX",
+            "explanation": "Quick reference and syntax breakdown for HTTP 2XX Successful.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Code", "Meaning"],
+                "rows": [
+                  ["200", "OK: standard success for HTTP requests."],
+                  ["201", "Created: new resource created."],
+                  ["202", "Accepted: accepted, processing not finished."],
+                  [
+                    "203",
+                    "Non-Authoritative Info: success, data from another source."
+                  ],
+                  ["204", "No Content: success, empty body."],
+                  [
+                    "205",
+                    "Reset Content: success; client should reset the document view."
+                  ],
+                  [
+                    "206",
+                    "Partial Content: only part of the resource sent (Range header)."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "HTTP 3XX Redirection",
+            "tag": "3XX",
+            "explanation": "Status codes instructing the browser or client to follow a new or cached URL.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Code", "Meaning"],
+                "rows": [
+                  ["300", "Multiple Choices: list of links; user picks one."],
+                  ["301", "Moved Permanently: page has a new URL."],
+                  ["302", "Found: temporarily at a new URL."],
+                  ["303", "See Other: fetch from a different URL (GET)."],
+                  [
+                    "304",
+                    "Not Modified: unchanged since last request; use cache."
+                  ],
+                  ["306", "Switch Proxy: no longer used."],
+                  ["307", "Temporary Redirect: temporary, method preserved."],
+                  [
+                    "308",
+                    "Resume Incomplete / Permanent Redirect: resume aborted PUT/POST; or permanent, method kept."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Legacy & Rare Tags",
+            "tag": "Index",
+            "explanation": "Obsolete or specialized HTML tags you may encounter in legacy codebases or exams.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Tag / Attr", "Status & Use"],
+                "rows": [
+                  [
+                    "<xmp>",
+                    "Obsolete: shows raw HTML as text. Use + escaped entities."
+                  ],
+                  ["<noframes>", "Fallback for . Obsolete with frames."],
+                  ["<basefont>", "Default font for page. Obsolete: use CSS."],
+                  [
+                    "<frameset> / <frame>",
+                    "Split window into panes. Obsolete: use CSS Grid / iframe."
+                  ],
+                  ["<param>", "Passes parameters to ; still valid."],
+                  ["<applet>", "Java applets. Removed from browsers."],
+                  ["xml:lang", "XHTML language attribute; HTML5 uses lang."],
+                  ["<bdo dir=rtl>", "Overrides text direction of its content."],
+                  [
+                    "<optgroup>/<legend>",
+                    "Group options in select / caption for fieldset."
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "title": "HTTP 4XX Client Error",
+            "tag": "4XX",
+            "explanation": "Quick reference and syntax breakdown for HTTP 4XX Client Error.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Code", "Meaning"],
+                "rows": [
+                  ["400", "Bad Request: invalid syntax."],
+                  ["401", "Unauthorized: auth required or failed."],
+                  ["402", "Payment Required: reserved for future use."],
+                  ["403", "Forbidden: understood, but refused."],
+                  ["404", "Not Found: page not found."],
+                  ["405", "Method Not Allowed: method unsupported by page."],
+                  [
+                    "406",
+                    "Not Acceptable: cannot produce acceptable response."
+                  ],
+                  [
+                    "407",
+                    "Proxy Auth Required: authenticate with proxy first."
+                  ],
+                  ["408", "Request Timeout: server timed out waiting."],
+                  ["409", "Conflict: conflict with resource state."],
+                  ["410", "Gone: permanently removed."],
+                  ["411", "Length Required: Content-Length missing."],
+                  ["412", "Precondition Failed: precondition evaluated false."],
+                  ["413", "Request Entity Too Large: body too big."],
+                  [
+                    "414",
+                    "Request-URI Too Long: URL too long (POST sent as GET?)."
+                  ],
+                  ["415", "Unsupported Media Type: media type not supported."],
+                  [
+                    "416",
+                    "Range Not Satisfiable: requested portion unavailable."
+                  ],
+                  ["417", "Expectation Failed: Expect header cannot be met."]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "HTTP 5XX Server Error",
+            "tag": "5XX",
+            "explanation": "Quick reference and syntax breakdown for HTTP 5XX Server Error.",
+            "blocks": [
+              {
+                "type": "table",
+                "headers": ["Code", "Meaning"],
+                "rows": [
+                  ["500", "Internal Server Error: generic server failure."],
+                  ["501", "Not Implemented: method not supported."],
+                  ["502", "Bad Gateway: invalid response from upstream."],
+                  ["503", "Service Unavailable: overloaded or down."],
+                  ["504", "Gateway Timeout: upstream did not respond in time."],
+                  [
+                    "505",
+                    "HTTP Version Not Supported: protocol version unsupported."
+                  ],
+                  [
+                    "511",
+                    "Network Auth Required: authenticate to gain network access."
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

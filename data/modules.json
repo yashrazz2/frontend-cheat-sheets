@@ -1,0 +1,75 @@
+{
+  "author": "Ritu Raj (Yash · @yashrazz.dev)",
+  "modules": [
+    {
+      "id": "html5",
+      "moduleNumber": 1,
+      "title": "HTML5",
+      "summary": "Boilerplate, semantic landmarks, 22 input types, WCAG & ARIA, HTTP status codes, and entities.",
+      "pageCount": 6,
+      "cardCount": 45,
+      "logo": "./assets/logos/html5.svg",
+      "dataFile": "./data/html5.json"
+    },
+    {
+      "id": "css3",
+      "moduleNumber": 2,
+      "title": "CSS3",
+      "summary": "Box model, Flexbox, CSS Grid, custom properties, fluid clamp(), GPU animations, and print styles.",
+      "pageCount": 6,
+      "cardCount": 45,
+      "logo": "./assets/logos/css3.svg",
+      "dataFile": "./data/css3.json"
+    },
+    {
+      "id": "tailwind",
+      "moduleNumber": 3,
+      "title": "Tailwind CSS",
+      "summary": "Utility spacing, Flex/Grid helpers, responsive prefixes, dark mode, state variants, and arbitrary values.",
+      "pageCount": 3,
+      "cardCount": 18,
+      "logo": "./assets/logos/tailwind.svg",
+      "dataFile": "./data/tailwind.json"
+    },
+    {
+      "id": "javascript",
+      "moduleNumber": 4,
+      "title": "JavaScript (ES6+)",
+      "summary": "Core syntax, array pipelines, event delegation, XSS safety, AbortController, BOM & DOM APIs.",
+      "pageCount": 7,
+      "cardCount": 44,
+      "logo": "./assets/logos/javascript.svg",
+      "dataFile": "./data/javascript.json"
+    },
+    {
+      "id": "typescript",
+      "moduleNumber": 5,
+      "title": "TypeScript",
+      "summary": "Primitives, interface vs. type, narrowing, generics, utility types, and React prop/event typing.",
+      "pageCount": 3,
+      "cardCount": 18,
+      "logo": "./assets/logos/typescript.svg",
+      "dataFile": "./data/typescript.json"
+    },
+    {
+      "id": "react",
+      "moduleNumber": 6,
+      "title": "React",
+      "summary": "JSX, props & composition, useState, useEffect cleanup, useRef, useMemo, and controlled forms.",
+      "pageCount": 3,
+      "cardCount": 18,
+      "logo": "./assets/logos/react.svg",
+      "dataFile": "./data/react.json"
+    },
+    {
+      "id": "nextjs",
+      "moduleNumber": 7,
+      "title": "Next.js (Frontend)",
+      "summary": "App Router UI files, 'use client' vs. Server Components, Link, Image, next/font, Metadata, and navigation hooks.",
+      "pageCount": 3,
+      "cardCount": 15,
+      "logo": "./assets/logos/nextjs.svg",
+      "dataFile": "./data/nextjs.json"
+    }
+  ]
+}

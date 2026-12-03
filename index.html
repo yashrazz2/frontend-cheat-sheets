@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frontend Cheat Sheets — Ritu Raj (Yash · @yashrazz.dev)</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/logos/html5.svg" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/hub.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark"><span class="icon-slot" data-lottie="code"></span></span>
+        <span>Frontend Cheat Sheets</span>
+      </a>
+      <div class="toolbar-actions">
+        <a class="btn btn-icon" href="https://github.com/yashrazz2/frontend-cheat-sheets" target="_blank"
+          rel="noopener noreferrer" aria-label="View on GitHub">
+          <span class="icon-slot" data-lottie="github"></span>
+        </a>
+        <button id="theme-toggle" class="btn btn-icon" type="button" aria-label="Switch to dark mode">
+          <span class="icon-slot"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="hub-main">
+    <section class="hub-hero">
+      <h1 class="hub-title">Frontend Reference</h1>
+      <p class="hub-sub">
+        Quick-lookup syntax, component patterns, and printable A4 sheets for HTML5, CSS3, Tailwind, JavaScript,
+        TypeScript, React, and Next.js.
+      </p>
+    </section>
+
+    <div class="search-wrap">
+      <label for="global-search" style="position:absolute;width:1px;height:1px;overflow:hidden;">Search reference
+        sheets</label>
+      <input id="global-search" class="search-input" type="search"
+        placeholder="Search tags, CSS utilities, hooks, or JS methods..." autocomplete="off" />
+      <button id="search-clear" class="search-icon-btn" type="button" aria-label="Clear search">
+        <span class="icon-slot"></span>
+      </button>
+    </div>
+
+    <section id="module-list" class="module-list" aria-label="Reference modules">
+      <div class="status-box">Loading modules...</div>
+    </section>
+
+    <section id="search-results" class="search-results" hidden>
+      <h2 id="results-count">Results</h2>
+      <div id="results-list" class="results-list"></div>
+    </section>
+  </main>
+
+  <footer class="hub-footer">
+    <span>Ritu Raj (Yash · @yashrazz.dev)</span>
+    <span>MIT License</span>
+  </footer>
+
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie_svg.min.js"></script>
+  <script type="module" src="./js/hub.js"></script>
+</body>
+</html>
